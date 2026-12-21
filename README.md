@@ -15,14 +15,23 @@ Pipeline Python tự động biến **1 file kịch bản JSON** thành **video 
 - `episodes/ep01_demo.json`: Kịch bản mẫu đầu tiên.
 - `output/`: Thư mục chứa video `.mp4`, phụ đề `.srt` và ảnh preview `.png`.
 
-## Ứng dụng quản lý tương tác (Shorts Automation Studio)
-Chạy giao diện web quản lý kịch bản, render video, xem trực tiếp `.mp4`, đẩy lên YouTube Shorts / TikTok và theo dõi hàng đợi:
+## Ứng dụng quản lý tương tác — Shorts Automation Studio v2
+Kiến trúc v2 sử dụng **FastAPI + SQLAlchemy 2.0 (SQLite WAL + Foreign Keys ON)** kết hợp giao diện **React 19 + TypeScript + Vite + Tailwind CSS v4** (hỗ trợ Dark/Light mode, Storyboard Scene Editor kéo-sắp-xếp, Thư viện 9:16 và Hàng đợi render/đăng bài nền).
 
 ```powershell
-# Mở bằng 1 lệnh (hoặc click đúp start_studio.bat)
-.\.venv\Scripts\python.exe studio_app.py
-# Truy cập: http://127.0.0.1:8080
+# 1. Build giao diện React (chỉ cần chạy lần đầu hoặc sau khi sửa frontend/)
+Set-Location frontend
+npm install
+npm run build
+Set-Location ..
+
+# 2. Mở Studio v2 bằng 1 lệnh (hoặc click đúp start_studio.bat)
+$env:PYTHONPATH = "src;."
+.\.venv\Scripts\python.exe -m shorts_studio.api.main
+# Truy cập: http://127.0.0.1:8080  (Swagger API docs: http://127.0.0.1:8080/docs)
 ```
+
+*(Vẫn tương thích ngược với bộ CLI cũ `build_video.py`, `youtube_uploader.py`, `tiktok_uploader.py`.)*
 
 ## Cách chạy tạo video mới
 Mở PowerShell tại `d:\btl_orcale apex\youtube_ai_mvp`:

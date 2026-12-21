@@ -5,6 +5,7 @@ output/
 docs/
 assets/kids_ep*/
 frontend/node_modules/
+frontend/dist/
 __pycache__/
 *.pyc
 *.db

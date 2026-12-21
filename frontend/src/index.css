@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Deterministic class-based dark mode per ai-software-architect guardrail #3 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+}
