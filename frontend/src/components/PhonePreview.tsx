@@ -1,4 +1,4 @@
-import { Film, Play, Smartphone } from "lucide-react";
+import { Film, Play } from "lucide-react";
 import { useState } from "react";
 import type { SceneDTO } from "../lib/api";
 
@@ -28,21 +28,21 @@ export function PhonePreview({
   const progressPct = totalScenes > 0 ? Math.round(((sceneIndex + 1) / totalScenes) * 100) : 0;
 
   return (
-    <div className="rounded-3xl bg-white dark:bg-[#101916] border border-slate-200/80 dark:border-[#1E2F29] p-4 shadow-[0_2px_16px_rgba(0,0,0,0.04)] space-y-3">
+    <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-bold flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-          <Smartphone className="w-3.5 h-3.5 text-amber-500" /> Xem trước 9:16
+        <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+          Monitor 9:16
         </span>
 
         {hasRenderedVideo && (
-          <div className="inline-flex rounded-lg bg-slate-100 dark:bg-[#0A1310] p-0.5 text-[11px] font-semibold">
+          <div className="inline-flex rounded-md bg-zinc-100 dark:bg-white/[0.06] p-0.5 text-[11px] font-medium">
             <button
               type="button"
               onClick={() => setMode("scene")}
-              className={`px-2 py-0.5 rounded-md cursor-pointer ${
+              className={`px-2 py-0.5 rounded transition cursor-pointer ${
                 mode === "scene"
-                  ? "bg-white dark:bg-[#16231F] text-slate-900 dark:text-amber-300 shadow-xs"
-                  : "text-slate-500"
+                  ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-100"
+                  : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
               }`}
             >
               Cảnh
@@ -50,10 +50,10 @@ export function PhonePreview({
             <button
               type="button"
               onClick={() => setMode("video")}
-              className={`px-2 py-0.5 rounded-md cursor-pointer ${
+              className={`px-2 py-0.5 rounded transition cursor-pointer ${
                 mode === "video"
-                  ? "bg-white dark:bg-[#16231F] text-slate-900 dark:text-amber-300 shadow-xs"
-                  : "text-slate-500"
+                  ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-100"
+                  : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
               }`}
             >
               MP4
@@ -62,9 +62,9 @@ export function PhonePreview({
         )}
       </div>
 
-      {/* 9:16 Phone Bezel */}
-      <div className="mx-auto w-full max-w-[240px] rounded-[28px] p-2 bg-slate-900 dark:bg-black shadow-xl ring-1 ring-slate-700/60">
-        <div className="relative aspect-[9/16] w-full rounded-[20px] overflow-hidden bg-slate-950 flex flex-col justify-between">
+      {/* Flat Precision Monitor Frame */}
+      <div className="mx-auto w-full max-w-[232px] rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-950 overflow-hidden">
+        <div className="relative aspect-[9/16] w-full flex flex-col justify-between bg-zinc-950">
           {mode === "video" && hasRenderedVideo ? (
             <video
               controls
@@ -74,74 +74,68 @@ export function PhonePreview({
             />
           ) : (
             <>
-              {/* Dynamic Channel Background */}
               <div
                 className={`absolute inset-0 ${
                   isKids
-                    ? "bg-gradient-to-b from-sky-500 via-indigo-500 to-amber-400"
-                    : "bg-gradient-to-b from-[#0a192f] via-[#0d2538] to-[#06121e]"
+                    ? "bg-gradient-to-b from-sky-900 via-indigo-950 to-zinc-950"
+                    : "bg-gradient-to-b from-zinc-900 via-[#0d1117] to-zinc-950"
                 }`}
               />
               {!isKids && (
                 <div
-                  className="absolute inset-0 opacity-20"
+                  className="absolute inset-0 opacity-[0.12]"
                   style={{
                     backgroundImage:
-                      "linear-gradient(to right, rgba(56,189,248,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.35) 1px, transparent 1px)",
-                    backgroundSize: "22px 22px",
+                      "linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px)",
+                    backgroundSize: "20px 20px",
                   }}
                 />
               )}
 
-              {/* Top Story Progress + Channel Tag */}
-              <div className="relative z-10 p-3 space-y-2">
-                <div className="h-1 w-full rounded-full bg-white/25 overflow-hidden">
-                  <div
-                    className="h-full bg-amber-400 transition-all duration-300"
-                    style={{ width: `${progressPct}%` }}
-                  />
+              <div className="relative z-10 p-2.5 space-y-2">
+                <div className="h-[2px] w-full bg-white/20 overflow-hidden">
+                  <div className="h-full bg-amber-500 transition-all duration-200" style={{ width: `${progressPct}%` }} />
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold tracking-wider uppercase bg-black/45 text-amber-300 backdrop-blur-sm">
+                  <span className="text-[9px] font-mono font-medium tracking-wider uppercase text-zinc-200 bg-black/50 px-1.5 py-0.5 rounded-sm border border-white/10">
                     {channelTag || (isKids ? "KHÁM PHÁ NHÍ" : "AI & GAME LAB")}
                   </span>
-                  <span className="text-[9px] font-mono font-bold text-white/80 bg-black/40 px-1.5 py-0.5 rounded-md">
+                  <span className="text-[9px] font-mono tabular-nums text-zinc-400">
                     {sceneIndex + 1}/{Math.max(1, totalScenes)}
                   </span>
                 </div>
               </div>
 
-              {/* Center Visual / Headline */}
               <div className="relative z-10 px-3 text-center space-y-2 my-auto">
                 {scene?.label && (
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[9px] font-extrabold uppercase tracking-wide shadow">
+                  <span className="inline-block px-2 py-0.5 rounded-sm bg-amber-500 text-zinc-950 text-[9px] font-bold uppercase tracking-wider">
                     {scene.label}
                   </span>
                 )}
                 {isKids ? (
-                  <div className="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-3 text-white space-y-1">
-                    <Film className="w-6 h-6 mx-auto text-amber-300" />
-                    <div className="text-[10px] font-mono break-all text-white/90">
-                      {scene?.image_path || "Chưa gắn ảnh 9:16"}
+                  <div className="rounded-md bg-white/[0.06] border border-white/10 p-2.5 text-zinc-200 space-y-1">
+                    <Film className="w-5 h-5 mx-auto text-zinc-400" />
+                    <div className="text-[9px] font-mono break-all text-zinc-400">
+                      {scene?.image_path || "Chưa gắn ảnh"}
                     </div>
                   </div>
                 ) : (
-                  <p className="text-sm font-extrabold text-white leading-snug drop-shadow">
+                  <p className="text-[13px] font-semibold text-white leading-snug tracking-tight">
                     {scene?.headline || "Tiêu đề slide"}
                   </p>
                 )}
               </div>
 
-              {/* Bottom Karaoke Subtitle Preview */}
-              <div className="relative z-10 p-3 pb-4 text-center space-y-1.5">
-                <div className="rounded-xl bg-black/55 backdrop-blur-sm px-2.5 py-1.5 border border-white/10">
-                  <p className="text-[11px] font-extrabold text-amber-300 leading-snug">
-                    {subtitleSnippet || "Phụ đề karaoke đồng bộ..."}
+              <div className="relative z-10 p-2.5 pb-3.5 text-center space-y-1.5">
+                <div className="rounded bg-black/70 px-2 py-1.5 border border-white/10">
+                  <p className="text-[10px] font-semibold text-amber-400 leading-snug">
+                    {subtitleSnippet || "Phụ đề đồng bộ..."}
                     {words.length > 7 ? "…" : ""}
                   </p>
                 </div>
-                <div className="flex items-center justify-center gap-1 text-[9px] text-white/65">
-                  <Play className="w-2.5 h-2.5 fill-white/65" /> Mô phỏng bố cục Shorts
+                <div className="flex items-center justify-center gap-1 text-[9px] text-zinc-500 font-mono">
+                  <Play className="w-2.5 h-2.5 fill-zinc-500" />
+                  <span>1080×1920 · 30fps</span>
                 </div>
               </div>
             </>
@@ -149,10 +143,10 @@ export function PhonePreview({
         </div>
       </div>
 
-      <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
+      <p className="text-[11px] font-mono text-center text-zinc-500 tabular-nums">
         {hasRenderedVideo && mode === "video"
-          ? `Đang phát ${slug}.mp4`
-          : `Đang xem cảnh ${sceneIndex + 1} · ~${Math.max(2, Math.round(words.length / 2.6))}s`}
+          ? `${slug}.mp4`
+          : `Cảnh ${sceneIndex + 1} · ~${Math.max(2, Math.round(words.length / 2.6))}s`}
       </p>
     </div>
   );

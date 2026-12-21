@@ -17,11 +17,16 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setDark((d) => !d)}
       aria-label="Chuyển giao diện Sáng/Tối"
-      title={dark ? "Chuyển sang chế độ Sáng" : "Chuyển sang chế độ Tối"}
-      className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-white/90 dark:bg-[#101916] border border-slate-200 dark:border-[#1E2F29] hover:border-amber-400/70 transition cursor-pointer"
+      title={dark ? "Chuyển sang Light Mode" : "Chuyển sang Dark Mode"}
+      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-zinc-100 transition cursor-pointer"
     >
-      {dark ? <Sun className="w-4 h-4 text-amber-400 shrink-0" /> : <Moon className="w-4 h-4 text-slate-700 shrink-0" />}
-      <span className="hidden sm:inline text-xs font-semibold">{dark ? "Sáng" : "Tối"}</span>
+      <span className="inline-flex items-center gap-2">
+        {dark ? <Moon className="w-3.5 h-3.5 shrink-0" /> : <Sun className="w-3.5 h-3.5 shrink-0" />}
+        <span>{dark ? "Giao diện tối" : "Giao diện sáng"}</span>
+      </span>
+      <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+        {dark ? "Dark" : "Light"}
+      </span>
     </button>
   );
 }

@@ -1,4 +1,4 @@
-import { AlertTriangle, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect } from "react";
 
 interface Props {
@@ -37,7 +37,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
@@ -46,42 +46,33 @@ export function ConfirmDialog({
       }}
     >
       <div
-        className="w-full max-w-md rounded-3xl bg-white dark:bg-[#101916] border border-slate-200 dark:border-[#1E2F29] shadow-2xl p-6 space-y-4 animate-fade-up"
+        className="w-full max-w-sm rounded-lg bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.1] p-5 space-y-4 animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div
-              className={`w-10 h-10 rounded-2xl grid place-items-center shrink-0 ${
-                danger
-                  ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
-                  : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-              }`}
-            >
-              <AlertTriangle className="w-5 h-5" />
-            </div>
-            <h3 id="confirm-dialog-title" className="text-base font-bold leading-snug">
-              {title}
-            </h3>
-          </div>
+          <h3 id="confirm-dialog-title" className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-100">
+            {title}
+          </h3>
           <button
             type="button"
-            onClick={onCancel}
+            onClick={() => {
+              if (!busy) onCancel();
+            }}
             aria-label="Đóng hộp thoại"
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16231F] cursor-pointer"
+            className="p-1 rounded-md text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{description}</p>
+        <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{description}</p>
 
-        <div className="flex items-center justify-end gap-2 pt-2">
+        <div className="flex items-center justify-end gap-2 pt-1 border-t border-zinc-100 dark:border-white/[0.06]">
           <button
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-[#16231F] text-slate-700 dark:text-slate-200 hover:opacity-90 disabled:opacity-50 cursor-pointer"
+            className="px-3 py-1.5 rounded-md text-xs font-medium border border-zinc-200 dark:border-white/[0.1] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.05] disabled:opacity-50 cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -89,8 +80,10 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={busy}
-            className={`px-4 py-2 rounded-xl text-sm font-bold hover:opacity-90 disabled:opacity-50 cursor-pointer ${
-              danger ? "bg-rose-600 text-white" : "bg-amber-500 text-slate-950"
+            className={`px-3 py-1.5 rounded-md text-xs font-medium disabled:opacity-50 cursor-pointer transition ${
+              danger
+                ? "bg-red-600 hover:bg-red-500 text-white"
+                : "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:opacity-90"
             }`}
           >
             {busy ? "Đang xử lý…" : confirmLabel}
