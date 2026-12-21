@@ -1,39 +1,47 @@
-# TESTING.md — Hướng dẫn & Phạm vi Kiểm thử
+# TESTING.md — Hướng dẫn & Phạm vi Kiểm thử (v1 + v2 Cold Testing)
 
-Tài liệu này tổng hợp toàn bộ chiến lược test, cách chạy và phạm vi bao phủ của dự án **Shorts Automation Studio** (theo bước 3 của quy trình `ai-code-review-workflow`).
+Tài liệu này tổng hợp chiến lược test 5 tầng (theo `ai-software-architect` Pha 3 — **Cold Testing**) và quy trình kiểm thử (`ai-code-review-workflow` Bước 3 & 5) cho **Shorts Automation Studio**.
 
 ## 1. Cài đặt & chạy nhanh toàn bộ bộ test
 
 Từ thư mục gốc dự án (`youtube_ai_mvp`):
 
 ```powershell
-# Cài phụ thuộc (nếu chưa có trong .venv)
-uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
-
-# Chạy toàn bộ test suite
+# Chạy toàn bộ bộ test (v1 + v2)
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Chạy từng nhóm riêng lẻ:
+Chạy riêng bộ test **v2 Cold Testing (5 tầng)**:
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests/test_core_pipeline.py -v
-.\.venv\Scripts\python.exe -m pytest tests/test_uploaders.py -v
-.\.venv\Scripts\python.exe -m pytest tests/test_studio_api.py -v
-.\.venv\Scripts\python.exe -m pytest tests/test_cli_e2e.py -v
+.\.venv\Scripts\python.exe -m pytest tests/test_v2_database.py tests/test_v2_media_and_publishers.py tests/test_v2_api_cold.py -v
+```
+
+Build & type-check giao diện React v2:
+```powershell
+Set-Location frontend
+npm run build
 ```
 
 ## 2. Phạm vi bao phủ từng nhóm test
 
+### Bộ test v2 (5-Tier Cold Testing)
+| File test | Tầng test | Phạm vi & mục đích kiểm thử |
+| :--- | :--- | :--- |
+| `tests/test_v2_database.py` | Tier 1 & 2 (DB Integrity + N+1 Guard) | Kiểm tra `PRAGMA foreign_keys=ON` & `WAL mode`; xác minh `ON DELETE CASCADE` xóa sạch `scenes`/`jobs`/`publications` không để bản ghi mồ côi; ràng buộc `UNIQUE(slug)`; tính idempotent của `seed_database()`; truy vấn `GROUP BY` và bộ đếm SQL `<= 4` truy vấn khi list 12 tập (chống N+1). |
+| `tests/test_v2_media_and_publishers.py` | Tier 1 (Media & Publisher Security) | Kiểm tra chia timestamp phụ đề & xuất `.srt`, giới hạn biên `tempo` (`[0.5, 2.0]`), chặn path traversal trong `_resolve_safe_asset`, chuẩn hóa metadata YouTube (`#Shorts`, cắt 100 ký tự, `made_for_kids`), và đảm bảo `auth_status` không rò rỉ token/secret. |
+| `tests/test_v2_api_cold.py` | Tier 3, 4 & 5 (API, Fault Injection, Concurrency) | Tỷ lệ **1 Happy Path : >=3 Negative Cases** cho CRUD Episode (`201/409/422/404`), chặn xóa tập đang có job chạy (`409`), chặn path traversal `/media` & `/api/v2/outputs`, **Fault Injection** giả lập worker trả `RuntimeError` (`409`), và **Concurrency** 5 request tạo trùng `slug` đồng thời (đúng 1 lần `201`, 4 lần `409`, 0 lỗi `500`). |
+
+### Bộ test v1 (Tương thích ngược CLI)
 | File test | Loại test | Phạm vi & mục đích kiểm thử |
 | :--- | :--- | :--- |
-| `tests/test_core_pipeline.py` | Unit / Data Integrity | Kiểm tra thuật toán chia timestamp từng từ (`_weighted_word_timings`), định dạng thời gian `.srt` (giá trị âm, 0, >1 giờ), chia chunk phụ đề không mất từ, và kiểm tra tính hợp lệ schema của **toàn bộ** file JSON trong `episodes/` & `episodes_kids/`. |
-| `tests/test_uploaders.py` | Unit / Edge Cases | Kiểm tra PKCE SHA-256 dạng hex 64 ký tự cho TikTok, quy tắc chia chunk `floor` + chunk cuối gộp phần dư (1.5MB, 64MB, 75MB, biên lỗi 0B và >4GB), parser callback URL & lỗi OAuth, tách hashtag/chuẩn hóa `#Shorts` và chế độ `--dry-run` của cả TikTok & YouTube. |
-| `tests/test_studio_api.py` | API Integration & Security | Dùng `FastAPI TestClient` kiểm thử `/`, `/api/status` (đảm bảo **không rò rỉ** secret/token), `/api/episodes` CRUD + validation (422), chặn path traversal `../.env` (400/404), `/api/queues`, `/api/outputs`, `/api/jobs`. |
-| `tests/test_cli_e2e.py` | CLI E2E | Chạy thực tế từng script CLI qua `subprocess` (`build_video.py`, `build_cartoon_video.py`, `tiktok_uploader.py doctor`, `youtube_uploader.py doctor`, `run_week_schedule.py --status`) kiểm tra exit code `0` và output chuẩn UTF-8. |
+| `tests/test_core_pipeline.py` | Unit / Data Integrity | Kiểm tra bộ tạo phụ đề v1 và schema của toàn bộ file JSON trong `episodes/` & `episodes_kids/`. |
+| `tests/test_uploaders.py` | Unit / Edge Cases | Kiểm tra PKCE SHA-256 hex, chia chunk TikTok, parser callback OAuth, và `--dry-run`. |
+| `tests/test_studio_api.py` | API v1 Regression | Kiểm tra tương thích ngược các endpoint v1. |
+| `tests/test_cli_e2e.py` | CLI E2E | Chạy thực tế từng script CLI qua `subprocess` kiểm tra exit code `0`. |
 
 ## 3. Kiểm thử giao diện trực quan (Visual QA — Bước 5)
 
-Khởi chạy ứng dụng cục bộ tại `http://127.0.0.1:8080` (`.\.venv\Scripts\python.exe studio_app.py`) và kiểm tra hiển thị trên 3 kích thước màn hình:
-- **Desktop (`1440×900`)**: Bố cục lưới 4 thẻ thống kê, split-pane kịch bản + editor, bảng 2 hàng đợi song song.
-- **Tablet (`768×1024`)**: Chuyển mượt sang 1 cột cho editor & hàng đợi, không tràn ngang.
-- **Mobile (`390×844`)**: Thanh tab cuộn ngang mượt, nút thao tác xếp gọn, không chồng chéo chữ.
+Khởi chạy Studio v2 tại `http://127.0.0.1:8080` (`start_studio.bat` hoặc `PYTHONPATH=src;. .\.venv\Scripts\python.exe -m shorts_studio.api.main`) và kiểm tra ở cả **Dark Mode** & **Light Mode** trên 3 kích thước màn hình:
+- **Desktop (`1440×900`)**: Bố cục 2 cột cân bằng (68% Main / 32% Companion Sidebar), Storyboard Scene Editor, Thư viện 9:16, không lỗi console.
+- **Tablet (`768×1024`)**: Xếp gọn không tràn ngang (`scrollWidth <= innerWidth`).
+- **Mobile (`390×844`)**: Nút thao tác & thẻ cảnh gọn gàng, không chồng chéo chữ, không tràn ngang.

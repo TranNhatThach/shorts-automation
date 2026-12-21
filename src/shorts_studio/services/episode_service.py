@@ -215,8 +215,8 @@ def update_episode(db: Session, slug: str, payload: Dict[str, Any]) -> Episode:
 
 def delete_episode(db: Session, slug: str) -> None:
     ep = get_episode_by_slug(db, slug)
-    if ep.status == "rendering":
-        raise ConflictError("Cannot delete an episode while it is rendering.")
+    if ep.status == "rendering" or any(j.status in ("queued", "running") for j in ep.jobs):
+        raise ConflictError("Cannot delete an episode while it has an active queued/running job.")
     db.delete(ep)
     db.commit()
 
