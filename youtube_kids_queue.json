@@ -1,0 +1,66 @@
+[
+  {
+    "day": 1,
+    "episode": "episodes_kids/kids_ep01_chim_canh_cut.json",
+    "voice": "Trúc Ly",
+    "tempo": 1.02,
+    "status": "uploaded",
+    "output_mp4": "output/kids_ep01_chim_canh_cut.mp4",
+    "youtube_url": "https://youtube.com/shorts/0m_OMw2defo"
+  },
+  {
+    "day": 2,
+    "episode": "episodes_kids/kids_ep02_dom_dom_phat_sang.json",
+    "voice": "Trúc Ly",
+    "tempo": 1.02,
+    "status": "uploaded",
+    "output_mp4": "output/kids_ep02_dom_dom_phat_sang.mp4",
+    "youtube_url": "https://youtube.com/shorts/E2IdROXtW6w"
+  },
+  {
+    "day": 3,
+    "episode": "episodes_kids/kids_ep03_ca_heo_ngu_nua_nao.json",
+    "voice": "Trúc Ly",
+    "tempo": 1.02,
+    "status": "uploaded",
+    "output_mp4": "output/kids_ep03_ca_heo_ngu_nua_nao.mp4",
+    "youtube_url": "https://youtube.com/shorts/wY2r0StL73g"
+  },
+  {
+    "day": 4,
+    "episode": "episodes_kids/kids_ep04_tac_ke_doi_mau.json",
+    "voice": "Trúc Ly",
+    "tempo": 1.02,
+    "status": "uploaded",
+    "output_mp4": "output/kids_ep04_tac_ke_doi_mau.mp4",
+    "youtube_url": "https://youtube.com/shorts/nOb5VJpVm1E"
+  },
+  {
+    "day": 5,
+    "episode": "episodes_kids/kids_ep05_meo_tiep_dat_4_chan.json",
+    "voice": "Trúc Ly",
+    "tempo": 1.02,
+    "status": "uploaded",
+    "output_mp4": "output/kids_ep05_meo_tiep_dat_4_chan.mp4",
+    "youtube_url": "https://youtube.com/shorts/PVzAwYapEeU"
+  },
+  {
+    "day": 6,
+    "episode": "episodes_kids/kids_ep06_ong_nhay_mua.json",
+    "voice": "Trúc Ly",
+    "tempo": 1.02,
+    "status": "uploaded",
+    "output_mp4": "output/kids_ep06_ong_nhay_mua.mp4",
+    "youtube_url": "https://youtube.com/shorts/UVP6aRM_Bys"
+  },
+  {
+    "day": 7,
+    "episode": "episodes_kids/kids_ep07_huou_cao_co.json",
+    "voice": "Trúc Ly",
+    "tempo": 1.02,
+    "status": "needs_art",
+    "note": "scene_02.png already saved; generate scenes 01, 03, 04 after image quota resets",
+    "output_mp4": null,
+    "youtube_url": null
+  }
+]

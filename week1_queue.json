@@ -1,0 +1,78 @@
+[
+  {
+    "day": 1,
+    "date": "2026-12-20",
+    "episode": "episodes/w1d1_github_media_ai.json",
+    "voice": "Hải Đăng",
+    "tempo": 1.05,
+    "status": "uploaded",
+    "output_mp4": "output/w1d1_github_media_ai.mp4",
+    "tiktok_publish_id": "v_inbox_file~v2.7721067438753875974",
+    "youtube_url": "https://youtube.com/shorts/Ve4jiq8fa5o",
+    "youtube_video_id": "Ve4jiq8fa5o"
+  },
+  {
+    "day": 2,
+    "date": "2026-12-21",
+    "episode": "episodes/w1d2_ai_npc_gaming.json",
+    "voice": "Hải Đăng",
+    "tempo": 1.05,
+    "status": "uploaded",
+    "output_mp4": "output/w1d2_ai_npc_gaming.mp4",
+    "tiktok_publish_id": "v_inbox_file~v2.7721067657247836181",
+    "youtube_url": "https://youtube.com/shorts/eAWkX5gvqAg",
+    "youtube_video_id": "eAWkX5gvqAg"
+  },
+  {
+    "day": 3,
+    "date": "2026-12-22",
+    "episode": "episodes/w1d3_multi_bot_fleet.json",
+    "voice": "Hải Đăng",
+    "tempo": 1.05,
+    "status": "uploaded",
+    "output_mp4": "output/w1d3_multi_bot_fleet.mp4",
+    "tiktok_publish_id": "v_inbox_file~v2.7721067984483977236",
+    "youtube_url": "https://youtube.com/shorts/AbE1WhTAXyc",
+    "youtube_video_id": "AbE1WhTAXyc"
+  },
+  {
+    "day": 4,
+    "date": "2026-12-23",
+    "episode": "episodes/w1d4_vibecode_gamedev.json",
+    "voice": "Hải Đăng",
+    "tempo": 1.05,
+    "status": "uploaded",
+    "output_mp4": "output\\w1d4_vibecode_gamedev.mp4",
+    "tiktok_publish_id": "v_inbox_file~v2.7721645461555398677"
+  },
+  {
+    "day": 5,
+    "date": "2026-12-24",
+    "episode": "episodes/w1d5_save_tokens_ai.json",
+    "voice": "Hải Đăng",
+    "tempo": 1.05,
+    "status": "uploaded",
+    "output_mp4": "output\\w1d5_save_tokens_ai.mp4",
+    "tiktok_publish_id": "v_inbox_file~v2.7721646137433999380"
+  },
+  {
+    "day": 6,
+    "date": "2026-12-25",
+    "episode": "episodes/w1d6_games_for_agents.json",
+    "voice": "Hải Đăng",
+    "tempo": 1.05,
+    "status": "uploaded",
+    "output_mp4": "output\\w1d6_games_for_agents.mp4",
+    "tiktok_publish_id": "v_inbox_file~v2.7721646368509315124"
+  },
+  {
+    "day": 7,
+    "date": "2026-12-26",
+    "episode": "episodes/w1d7_week1_recap.json",
+    "voice": "Hải Đăng",
+    "tempo": 1.05,
+    "status": "pending",
+    "output_mp4": null,
+    "tiktok_publish_id": null
+  }
+]
