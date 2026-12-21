@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from sqlalchemy import func, or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from shorts_studio.core.config import ASSETS_DIR, BASE_DIR, OUTPUT_DIR, SAFE_SLUG_RE
@@ -154,10 +155,14 @@ def create_episode(db: Session, payload: Dict[str, Any]) -> Episode:
         status=status,
     )
     db.add(ep)
-    db.flush()
-    for sc in validated_scenes:
-        db.add(Scene(episode_id=ep.id, **sc))
-    db.commit()
+    try:
+        db.flush()
+        for sc in validated_scenes:
+            db.add(Scene(episode_id=ep.id, **sc))
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise ConflictError(f"Episode slug '{slug}' already exists.") from exc
     return get_episode_by_slug(db, slug)
 
 
@@ -215,8 +220,8 @@ def update_episode(db: Session, slug: str, payload: Dict[str, Any]) -> Episode:
 
 def delete_episode(db: Session, slug: str) -> None:
     ep = get_episode_by_slug(db, slug)
-    if ep.status == "rendering":
-        raise ConflictError("Cannot delete an episode while it is rendering.")
+    if ep.status == "rendering" or any(j.status in ("queued", "running") for j in ep.jobs):
+        raise ConflictError("Cannot delete an episode while it has an active queued/running job.")
     db.delete(ep)
     db.commit()
 

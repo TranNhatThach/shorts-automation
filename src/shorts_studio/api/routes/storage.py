@@ -78,7 +78,7 @@ def list_outputs() -> Dict[str, List[Dict[str, Any]]]:
 
 
 @router.delete("/outputs/{filename}")
-def delete_output(filename: str) -> Dict[str, Any]:
+def delete_output(filename: str, db: Session = Depends(get_db)) -> Dict[str, Any]:
     target = _safe_output_path(filename)
     if not target.exists():
         raise HTTPException(status_code=404, detail="Output file not found.")
@@ -92,6 +92,12 @@ def delete_output(filename: str) -> Dict[str, Any]:
     if bdir.exists() and bdir.is_dir():
         shutil.rmtree(bdir, ignore_errors=True)
         removed.append(bdir.name)
+    ep = db.scalar(select(Episode).where(Episode.slug == target.stem))
+    if ep is not None:
+        ep.output_mp4 = None
+        if ep.status == "rendered":
+            ep.status = "ready"
+        db.commit()
     return {"deleted": removed}
 
 
@@ -111,4 +117,6 @@ def cleanup_storage(req: CleanupRequest, db: Session = Depends(get_db)) -> Dict[
                 if p.exists():
                     p.unlink()
                     removed.append(p.name)
+            ep.output_mp4 = None
+        db.commit()
     return {"removed": removed, "count": len(removed)}
