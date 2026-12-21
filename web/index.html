@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shorts Automation Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">▶</div>
+        <div>
+          <h1>Shorts Automation Studio</h1>
+          <p class="subtitle">Quản lý kịch bản · Render VieNeu-TTS · Đăng YouTube Shorts &amp; TikTok</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-refresh" class="btn btn-ghost" type="button">↻ Làm mới</button>
+        <button id="btn-cleanup" class="btn btn-warn" type="button">🧹 Dọn file tạm</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Điều hướng Studio">
+      <button class="tab active" data-tab="dashboard" role="tab" aria-selected="true">Tổng quan</button>
+      <button class="tab" data-tab="episodes" role="tab" aria-selected="false">Kịch bản</button>
+      <button class="tab" data-tab="outputs" role="tab" aria-selected="false">Thư viện Video</button>
+      <button class="tab" data-tab="queues" role="tab" aria-selected="false">Hàng đợi &amp; Nhật ký</button>
+    </nav>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="panel active">
+        <div class="stats-grid" id="stats-grid">
+          <div class="card skeleton">Đang tải trạng thái hệ thống…</div>
+        </div>
+
+        <div class="card action-bar">
+          <div>
+            <h2>Thao tác nhanh</h2>
+            <p class="muted">Chạy tập tiếp theo trong hàng đợi hoặc kiểm tra chế độ chạy thử (dry-run) an toàn.</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" data-queue-target="tiktok" data-dry="false">▶ Đẩy 1 tập TikTok tiếp theo</button>
+            <button class="btn btn-accent" data-queue-target="youtube" data-dry="true">🧪 Dry-run YouTube</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EPISODES -->
+      <section id="tab-episodes" class="panel">
+        <div class="split-layout">
+          <div class="card list-pane">
+            <div class="pane-header">
+              <div class="pill-toggle">
+                <button class="pill active" data-kind="tech">AI &amp; Game (TikTok)</button>
+                <button class="pill" data-kind="kids">Hoạt hình (YouTube)</button>
+              </div>
+              <button id="btn-new-ep" class="btn btn-primary btn-sm" type="button">+ Tập mới</button>
+            </div>
+            <div id="episode-list" class="episode-list">
+              <div class="empty-state">Đang tải danh sách kịch bản…</div>
+            </div>
+          </div>
+
+          <div class="card editor-pane">
+            <div class="pane-header">
+              <h2 id="editor-title">Chọn một kịch bản để xem hoặc sửa</h2>
+              <div class="btn-group">
+                <button id="btn-save-ep" class="btn btn-ghost btn-sm" disabled>💾 Lưu JSON</button>
+              </div>
+            </div>
+
+            <div class="render-controls">
+              <label>
+                Giọng đọc (VieNeu)
+                <select id="sel-voice"></select>
+              </label>
+              <label>
+                Tốc độ
+                <input id="inp-tempo" type="number" min="0.8" max="1.35" step="0.01" value="1.05" />
+              </label>
+              <label>
+                Engine
+                <select id="sel-engine">
+                  <option value="vieneu">vieneu (offline 48kHz)</option>
+                  <option value="auto">auto</option>
+                  <option value="gtts">gtts</option>
+                  <option value="edge">edge</option>
+                </select>
+              </label>
+              <button id="btn-render-ep" class="btn btn-primary" disabled>🎬 Render Video</button>
+            </div>
+
+            <textarea id="episode-editor" class="json-editor" spellcheck="false" placeholder="Nội dung JSON của tập sẽ hiển thị tại đây..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- OUTPUTS -->
+      <section id="tab-outputs" class="panel">
+        <div class="pane-header">
+          <h2>Video đã render trong <code>output/</code></h2>
+          <button id="btn-clean-uploaded" class="btn btn-warn btn-sm" type="button">🗑 Xóa MP4 đã đăng</button>
+        </div>
+        <div id="outputs-grid" class="outputs-grid">
+          <div class="empty-state">Chưa có video nào trong thư mục output/.</div>
+        </div>
+      </section>
+
+      <!-- QUEUES & JOBS -->
+      <section id="tab-queues" class="panel">
+        <div class="queues-grid">
+          <div class="card">
+            <h2>Hàng đợi YouTube Hoạt hình</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Ngày</th><th>Tập</th><th>Trạng thái</th><th>Link Shorts</th></tr>
+                </thead>
+                <tbody id="kids-queue-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Hàng đợi TikTok AI &amp; Game</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Ngày</th><th>Tập</th><th>Trạng thái</th><th>Publish ID</th></tr>
+                </thead>
+                <tbody id="tiktok-queue-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card jobs-card">
+          <div class="pane-header">
+            <h2>Nhật ký tiến trình (Live Jobs)</h2>
+            <span id="job-live-badge" class="badge badge-muted">Sẵn sàng</span>
+          </div>
+          <div id="jobs-list" class="jobs-list">
+            <div class="empty-state">Chưa có tiến trình nào chạy trong phiên này.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
