@@ -17,10 +17,11 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setDark((d) => !d)}
       aria-label="Chuyển giao diện Sáng/Tối"
-      className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-white/80 dark:bg-[#113129] border border-slate-200/80 dark:border-emerald-800/70 hover:bg-slate-100 dark:hover:bg-[#174137] transition cursor-pointer"
+      title={dark ? "Chuyển sang chế độ Sáng" : "Chuyển sang chế độ Tối"}
+      className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-white/90 dark:bg-[#101916] border border-slate-200 dark:border-[#1E2F29] hover:border-amber-400/70 transition cursor-pointer"
     >
-      {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
-      <span className="hidden sm:inline">{dark ? "Sáng" : "Tối"}</span>
+      {dark ? <Sun className="w-4 h-4 text-amber-400 shrink-0" /> : <Moon className="w-4 h-4 text-slate-700 shrink-0" />}
+      <span className="hidden sm:inline text-xs font-semibold">{dark ? "Sáng" : "Tối"}</span>
     </button>
   );
 }
