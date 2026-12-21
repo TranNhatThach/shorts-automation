@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shorts-automation-studio"
+version = "2.0.0"
+description = "Interactive Shorts Automation Studio (FastAPI + SQLite/SQLAlchemy 2.0 + React/TypeScript + VieNeu-TTS)"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
