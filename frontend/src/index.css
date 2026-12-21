@@ -3,8 +3,76 @@
 /* Deterministic class-based dark mode per ai-software-architect guardrail #3 */
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @layer base {
   * {
     min-width: 0;
   }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Subtle ambient studio glow at top of viewport */
+.studio-ambient {
+  background-image:
+    radial-gradient(ellipse 65% 360px at 18% 0%, rgba(245, 158, 11, 0.11), transparent 72%),
+    radial-gradient(ellipse 55% 320px at 84% 0%, rgba(16, 185, 129, 0.10), transparent 70%);
+}
+
+.dark .studio-ambient {
+  background-image:
+    radial-gradient(ellipse 65% 400px at 16% 0%, rgba(245, 158, 11, 0.12), transparent 70%),
+    radial-gradient(ellipse 55% 360px at 84% 0%, rgba(16, 185, 129, 0.11), transparent 68%);
+}
+
+/* Sleek slim scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.55);
+}
+
+/* Subtle entrance animation for modals & view transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.22s ease-out;
 }
