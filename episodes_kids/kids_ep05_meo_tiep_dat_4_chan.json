@@ -1,0 +1,30 @@
+{
+  "id": "kids_ep05_meo_tiep_dat_4_chan",
+  "title": "Vì sao mèo rơi xuống luôn tiếp đất bằng 4 chân? #hoathinh #khampha #dongvat",
+  "description": "Khám phá phản xạ thăng bằng siêu đẳng như ninja của những chú mèo dễ thương!\n\n#Shorts #hoathinh #khampha #dongvat #meo #visao",
+  "tags": ["hoathinh", "khampha", "dongvat", "meo", "visao", "Shorts"],
+  "category_id": "27",
+  "channel_tag": "KHÁM PHÁ NHÍ",
+  "scenes": [
+    {
+      "label": "PHẢN XẠ NHƯ NINJA?",
+      "image": "assets/kids_ep05/scene_01.png",
+      "narration": "Bạn có bao giờ thắc mắc vì sao những chú mèo tinh nghịch dù bị trượt chân trên ghế cao, vẫn xoay người tiếp đất cực êm bằng bốn chân không?"
+    },
+    {
+      "label": "BÍ MẬT #1: CỘT SỐNG SIÊU DẺO",
+      "image": "assets/kids_ep05/scene_02.png",
+      "narration": "Cột sống của mèo cực kỳ mềm dẻo! Chỉ trong tích tắc, chúng xoay nửa thân trước trước rồi mới vặn nửa thân sau theo kịp."
+    },
+    {
+      "label": "BÍ MẬT #2: TAI TRONG NHẠY BÉN",
+      "image": "assets/kids_ep05/scene_03.png",
+      "narration": "Bên trong tai mèo có cảm biến thăng bằng siêu nhạy, báo ngay đâu là trên trời, đâu là mặt đất để chỉnh tư thế chính xác."
+    },
+    {
+      "label": "CHÚ Ý AN TOÀN NHÉ!",
+      "image": "assets/kids_ep05/scene_04.png",
+      "narration": "Dù mèo có phản xạ siêu đỉnh nhưng nhà cao tầng vẫn rất nguy hiểm, nên nhớ giữ an toàn cho bé mèo nhé! Nhà bạn có nuôi mèo không?"
+    }
+  ]
+}

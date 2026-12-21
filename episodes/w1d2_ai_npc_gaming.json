@@ -1,0 +1,74 @@
+{
+  "id": "w1d2_ai_npc_gaming",
+  "title": "NPC trong game giờ tự nhớ, tự sống không cần kịch bản? #gaming #ai #gamedev",
+  "channel_tag": "AI & GAME LAB",
+  "scenes": [
+    {
+      "type": "intro",
+      "kicker": "NGÀY 2 • AI TRONG GAME",
+      "headline": "NPC GIỜ KHÔNG CÒN NÓI LẶP 3 CÂU NỮA?",
+      "items": [
+        "Tự nhớ người chơi đã làm gì",
+        "Trò chuyện bằng giọng nói dưới 0.5 giây",
+        "Cả thế giới AI tự sinh hoạt & già đi"
+      ],
+      "narration": "Ngày xưa gặp NPC trong game cứ nói đi nói lại vài câu soạn sẵn. Giờ AI đang biến chúng thành những nhân vật có trí nhớ thật."
+    },
+    {
+      "type": "item",
+      "number": 1,
+      "title": "jev-charactor",
+      "subtitle": "Framework TypeScript cho NPC tự chủ",
+      "card_header": "BỘ NHỚ & TÍNH CÁCH NPC",
+      "card_title": "Viết hành vi nhân vật bằng ngôn ngữ tự nhiên",
+      "bullets": [
+        "Tích hợp sẵn bộ nhớ dài hạn cho từng nhân vật.",
+        "Hội thoại không bị khóa cứng trong cây thoại cố định.",
+        "Dùng được cho cả game nhập vai lẫn thị trấn AI mô phỏng."
+      ],
+      "badge": "MEMORY NPC",
+      "tags": ["TypeScript", "Roleplay AI"],
+      "narration": "Một ví dụ nổi bật là jev charactor, framework giúp NPC có trí nhớ riêng, biết giữ tính cách và đối thoại linh hoạt thay vì rẽ nhánh cứng nhắc."
+    },
+    {
+      "type": "item",
+      "number": 2,
+      "title": "NPC nói real-time",
+      "subtitle": "Whisper + LLM cục bộ + TTS nhanh",
+      "card_header": "ĐỘ TRỄ THẤP • TRÒ CHUYỆN THẬT",
+      "card_title": "Phản hồi bằng giọng nói mục tiêu dưới 500ms",
+      "bullets": [
+        "Nghe mic người chơi bằng Whisper rồi chuyển thành text.",
+        "LLM mở sinh câu trả lời đúng bối cảnh màn chơi.",
+        "TTS đọc ngược lại ngay lập tức trong Unreal Engine."
+      ],
+      "badge": "< 500 ms",
+      "tags": ["Voice AI", "UE5 Demo"],
+      "narration": "Thứ hai là xu hướng NPC nghe và nói trực tiếp. Kết hợp Whisper, LLM mã nguồn mở và TTS tốc độ cao để phản hồi gần như ngay lập tức."
+    },
+    {
+      "type": "item",
+      "number": 3,
+      "title": "Holzyn",
+      "subtitle": "github.com/hongyun1312/Holzyn",
+      "card_header": "THẾ GIỚI ẢO QUY MÔ LỚN",
+      "card_title": "AI tự sống, kết bạn, nhớ chuyện và già đi",
+      "bullets": [
+        "Mỗi nhân vật có dòng thời gian và quyết định riêng.",
+        "Không cần người chơi đứng đó kịch bản vẫn tiếp diễn.",
+        "Hướng đi mới cho game sinh tồn và mô phỏng xã hội."
+      ],
+      "badge": "WORLD SIM",
+      "tags": ["Autonomous", "Simulation"],
+      "narration": "Và dự án Holzyn còn thử mô phỏng cả thế giới nơi các AI tự sống, ghi nhớ ký ức, già đi và tương tác theo thời gian riêng."
+    },
+    {
+      "type": "outro",
+      "headline": "TƯƠNG LAI GAME THẾ GIỚI MỞ",
+      "summary": "Bạn thích NPC biết tự nói chuyện tự do hay thích thoại soạn sẵn có chiều sâu từ biên kịch?",
+      "cta": "Bình luận phe của bạn!",
+      "note": "Ngày 3: Vì sao dân dev chạy cả đội bot AI?",
+      "narration": "Nếu chơi game thế giới mở, bạn thích NPC tự ứng biến bằng AI hay vẫn mê thoại biên kịch viết tay? Bình luận cho mình biết nhé!"
+    }
+  ]
+}

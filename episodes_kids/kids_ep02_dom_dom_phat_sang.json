@@ -1,0 +1,30 @@
+{
+  "id": "kids_ep02_dom_dom_phat_sang",
+  "title": "Vì sao đom đóm biết phát sáng như đèn pin mini? #hoathinh #khampha #dongvat",
+  "description": "Khám phá bí mật ánh sáng lạnh siêu kỳ diệu của chú đom đóm nhỏ trong rừng đêm!\n\n#Shorts #hoathinh #khampha #dongvat #domdom #visao",
+  "tags": ["hoathinh", "khampha", "dongvat", "domdom", "visao", "Shorts"],
+  "category_id": "27",
+  "channel_tag": "KHÁM PHÁ NHÍ",
+  "scenes": [
+    {
+      "label": "ĐÈN PIN GIỮA RỪNG ĐÊM?",
+      "image": "assets/kids_ep02/scene_01.png",
+      "narration": "Đố các bạn biết, giữa khu rừng tối thui, chú đom đóm bé xíu lấy đâu ra ánh sáng vàng lấp lánh mà không hề bị nóng tay?"
+    },
+    {
+      "label": "BÍ MẬT #1: ÁNH SÁNG LẠNH",
+      "image": "assets/kids_ep02/scene_02.png",
+      "narration": "Trong bụng đom đóm có hai chất đặc biệt gặp ô xy sẽ tự phát sáng! Đó là ánh sáng lạnh, gần như chẳng tỏa nhiệt chút nào luôn."
+    },
+    {
+      "label": "BÍ MẬT #2: MẬT MÃ BẰNG ĐÈN",
+      "image": "assets/kids_ep02/scene_03.png",
+      "narration": "Mỗi loài đom đóm nhấp nháy một nhịp riêng giống như mật mã, để vừa tìm bạn chơi vừa nhắc kẻ săn mồi tránh xa!"
+    },
+    {
+      "label": "ĐỐ BẠN TẬP SAU!",
+      "image": "assets/kids_ep02/scene_04.png",
+      "narration": "Đèn pin tí hon của thiên nhiên xịn quá phải không? Bạn thích nhất con vật nào biết phát sáng nữa? Bình luận cho mình biết nhé!"
+    }
+  ]
+}

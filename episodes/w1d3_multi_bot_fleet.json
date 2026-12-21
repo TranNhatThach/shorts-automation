@@ -1,0 +1,74 @@
+{
+  "id": "w1d3_multi_bot_fleet",
+  "title": "Vì sao dân dev đang chạy cả đội bot AI cùng lúc? #aiagent #laptrinh #github",
+  "channel_tag": "AI & GAME LAB",
+  "scenes": [
+    {
+      "type": "intro",
+      "kicker": "NGÀY 3 • XU HƯỚNG AI AGENT",
+      "headline": "1 CON CHATBOT ĐÃ LỖI THỜI?",
+      "items": [
+        "Orca — điều phối nhiều bot lập trình",
+        "Hermes Agent — vòng lặp gọi tool bền bỉ",
+        "Agent Skills — đóng gói quy trình tái dùng"
+      ],
+      "narration": "Cuối năm nay, cộng đồng GitHub không chỉ hỏi AI trả lời câu lẻ nữa — mà đang dựng cả đội bot tự phối hợp làm việc."
+    },
+    {
+      "type": "item",
+      "number": 1,
+      "title": "stablyai/orca",
+      "subtitle": "github.com/stablyai/orca",
+      "card_header": "ĐIỀU PHỐI ĐỘI BOT",
+      "card_title": "Chạy song song nhiều agent trên 1 bảng điều khiển",
+      "bullets": [
+        "Phân vai rõ: con viết code, con kiểm tra lỗi, con review.",
+        "Tận dụng lại chính gói đăng ký AI sẵn có của bạn.",
+        "Theo dõi tiến độ từ máy tính đến điện thoại."
+      ],
+      "badge": "MULTI-BOT",
+      "tags": ["Orchestration", "Dev Workflow"],
+      "narration": "Nổi bật là Orca, giúp bạn điều khiển nhiều bot code chạy song song bằng chính tài khoản sẵn có và theo dõi tiện từ máy tính tới điện thoại."
+    },
+    {
+      "type": "item",
+      "number": 2,
+      "title": "Hermes Agent",
+      "subtitle": "github.com/NousResearch/hermes-agent",
+      "card_header": "AGENT RUNTIME TỪ NOUSRESEARCH",
+      "card_title": "Tập trung vào vòng lặp thực thi ổn định",
+      "bullets": [
+        "Kiểm soát bước gọi công cụ chặt chẽ, ít chạy lệch.",
+        "Tối ưu tốc độ ra quyết định cho tác vụ nhiều bước.",
+        "Rất hợp để sinh viên AI học kiến trúc agent thực tế."
+      ],
+      "badge": "TOOL LOOP",
+      "tags": ["NousResearch", "Open Source"],
+      "narration": "Tiếp theo là Hermes Agent từ NousResearch, tập trung làm vòng lặp thực thi và gọi tool chắc chắn hơn thay vì chỉ chat dài dòng."
+    },
+    {
+      "type": "item",
+      "number": 3,
+      "title": "Agent Skills",
+      "subtitle": "mattpocock/skills & awesome-skills",
+      "card_header": "KỸ NĂNG ĐÓNG GÓI SẴN",
+      "card_title": "Không phải viết lại prompt dài mỗi ngày",
+      "bullets": [
+        "Lưu quy trình chuẩn vào thư mục skill để tái sử dụng.",
+        "Giúp agent làm đúng chuẩn dự án qua nhiều phiên.",
+        "Đang trở thành cách chia sẻ kinh nghiệm mới của dev."
+      ],
+      "badge": "REUSABLE",
+      "tags": ["Prompt Ops", "Team Ready"],
+      "narration": "Và xu hướng thứ ba là Agent Skills — đóng gói sẵn quy trình chuẩn thành từng file skill để AI nào cũng áp dụng lại được ngay."
+    },
+    {
+      "type": "outro",
+      "headline": "HỌC AI THỰC CHIẾN TỪ GITHUB",
+      "summary": "Sinh viên năm 3 không cần tự train model khổng lồ — hiểu cách điều phối agent đã là lợi thế lớn.",
+      "cta": "Lưu lại & xem Ngày 4!",
+      "note": "Ngày mai: Vibe-code game từ con số 0!",
+      "narration": "Với sinh viên AI, hiểu cách dựng và điều phối agent chạy ổn định đã là điểm cộng rất mạnh cho CV. Hẹn bạn ngày bốn về vibe code game!"
+    }
+  ]
+}

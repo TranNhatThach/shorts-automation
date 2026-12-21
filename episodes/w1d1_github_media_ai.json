@@ -1,0 +1,74 @@
+{
+  "id": "w1d1_github_media_ai",
+  "title": "3 repo GitHub làm media & 3D cho AI Agent đang cực hot #ai #github #congnghe",
+  "channel_tag": "AI & GAME LAB",
+  "scenes": [
+    {
+      "type": "intro",
+      "kicker": "NGÀY 1 • GITHUB TRENDING",
+      "headline": "3 REPO AI LÀM GIỌNG, VIDEO & 3D CỰC CHẤT",
+      "items": [
+        "VieNeu-TTS — giọng Việt offline 48kHz",
+        "HyperFrames — dựng video bằng AI agent",
+        "Sculta — engine 3D Rust cho agent"
+      ],
+      "narration": "Muốn tự động hóa nội dung mà không tốn phí API đắt đỏ? Đây là ba repo GitHub mã nguồn mở đang rất đáng thử cuối năm nay."
+    },
+    {
+      "type": "item",
+      "number": 1,
+      "title": "VieNeu-TTS",
+      "subtitle": "github.com/pnnbao97/VieNeu-TTS",
+      "card_header": "GIỌNG NÓI TIẾNG VIỆT • OFFLINE",
+      "card_title": "Chạy thẳng trên máy, 25 giọng có sẵn",
+      "bullets": [
+        "Bản v3 Turbo chạy ONNX gọn nhẹ, không cần cài PyTorch nặng.",
+        "Hỗ trợ clone giọng nhanh từ đoạn thu 3 đến 8 giây.",
+        "Chính video bạn đang nghe dùng giọng Hải Đăng từ repo này."
+      ],
+      "badge": "48 kHz",
+      "tags": ["Miễn phí", "Made in VN"],
+      "narration": "Đứng đầu là VieNeu TTS do người Việt phát triển. Chạy offline bốn mươi tám kilohertz, có hai mươi lăm giọng sẵn và chính video này cũng đang dùng nó."
+    },
+    {
+      "type": "item",
+      "number": 2,
+      "title": "HyperFrames",
+      "subtitle": "github.com/heygen-com/hyperframes",
+      "card_header": "VIDEO BẰNG CODE • MÃ NGUỒN MỞ",
+      "card_title": "Để AI agent trực tiếp dựng & xử lý video",
+      "bullets": [
+        "Biến kịch bản và cảnh quay thành timeline lập trình được.",
+        "Phù hợp làm pipeline tự động cho Shorts và Reels.",
+        "Đỡ phải kéo thả cắt ghép thủ công từng khung hình."
+      ],
+      "badge": "VIDEO CODE",
+      "tags": ["AI Agent", "Shorts Ready"],
+      "narration": "Thứ hai là HyperFrames, bộ công cụ giúp AI agent dựng và xử lý video theo hướng lập trình, cực hợp để làm Shorts tự động."
+    },
+    {
+      "type": "item",
+      "number": 3,
+      "title": "Sculta",
+      "subtitle": "github.com/wrong-nebula/sculta",
+      "card_header": "3D ENGINE • VIẾT BẰNG RUST",
+      "card_title": "Dựng mô hình 3D siêu nhẹ thay Blender",
+      "bullets": [
+        "Tích hợp sẵn MCP server để LLM gọi lệnh tạo 3D.",
+        "Tốc độ nhanh vì viết thuần bằng Rust.",
+        "Mở ra hướng tự tạo vật thể 3D cho game indie."
+      ],
+      "badge": "RUST + MCP",
+      "tags": ["3D AI", "Game Ready"],
+      "narration": "Thứ ba là Sculta, engine tạo hình ba D viết thuần bằng Rust có sẵn MCP server để AI agent tự dựng vật thể mà không cần mở Blender nặng máy."
+    },
+    {
+      "type": "outro",
+      "headline": "LƯU LẠI ĐỂ THỬ DẦN",
+      "summary": "Đừng cài cả ba cùng lúc — chọn đúng 1 repo khớp việc bạn đang làm rồi mở rộng dần.",
+      "cta": "Theo dõi để xem Ngày 2!",
+      "note": "Ngày mai: NPC trong game giờ tự nhớ & tự sống?",
+      "narration": "Lời khuyên là đừng cài cả ba một lúc, hãy thử đúng một công cụ bạn cần trước. Theo dõi kênh để xem ngày mai về NPC AI trong game nhé!"
+    }
+  ]
+}

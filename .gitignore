@@ -1,0 +1,12 @@
+.venv/
+.cache/
+.pytest_cache/
+output/
+docs/
+assets/kids_ep*/
+__pycache__/
+*.pyc
+.env
+.tiktok_tokens.json
+client_secret*.json
+.youtube_tokens.json

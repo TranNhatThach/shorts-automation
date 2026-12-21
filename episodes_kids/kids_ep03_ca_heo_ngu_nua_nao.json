@@ -1,0 +1,30 @@
+{
+  "id": "kids_ep03_ca_heo_ngu_nua_nao",
+  "title": "Vì sao cá heo ngủ mà vẫn mở 1 mắt? #hoathinh #khampha #dongvat",
+  "description": "Sự thật bất ngờ về giấc ngủ siêu đỉnh của loài cá heo thông minh dưới đại dương!\n\n#Shorts #hoathinh #khampha #dongvat #caheo #visao",
+  "tags": ["hoathinh", "khampha", "dongvat", "caheo", "visao", "Shorts"],
+  "category_id": "27",
+  "channel_tag": "KHÁM PHÁ NHÍ",
+  "scenes": [
+    {
+      "label": "NGỦ MÀ VẪN MỞ MẮT?",
+      "image": "assets/kids_ep03/scene_01.png",
+      "narration": "Con người nhắm cả hai mắt khi ngủ say, nhưng bạn có biết chú cá heo đáng yêu lại ngủ với một mắt vẫn mở to không?"
+    },
+    {
+      "label": "BÍ MẬT #1: NGỦ NỬA NÃO",
+      "image": "assets/kids_ep03/scene_02.png",
+      "narration": "Cá heo cho một nửa bộ não đi ngủ trước, còn nửa kia vẫn thức để canh chừng cá mập và giúp cơ thể bơi nhẹ nhàng!"
+    },
+    {
+      "label": "BÍ MẬT #2: KHÔNG QUÊN THỞ",
+      "image": "assets/kids_ep03/scene_03.png",
+      "narration": "Vì cá heo phải ngoi lên mặt nước để thở, ngủ một nửa não giúp chúng không bao giờ quên hít thở ngay cả trong lúc nghỉ ngơi."
+    },
+    {
+      "label": "ĐỔI CA SIÊU GIỎI!",
+      "image": "assets/kids_ep03/scene_04.png",
+      "narration": "Vài tiếng sau, hai nửa não lại đổi ca cho nhau cực kỳ đều đặn! Bạn có ước mình vừa ngủ vừa ôn bài được như cá heo không?"
+    }
+  ]
+}

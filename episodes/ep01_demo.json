@@ -1,0 +1,74 @@
+{
+  "id": "ep01_demo_ai_shorts",
+  "title": "3 bước tự động làm YouTube Shorts bằng Python cho sinh viên AI",
+  "channel_tag": "AI & CODE SHORTS",
+  "scenes": [
+    {
+      "type": "intro",
+      "kicker": "SINH VIÊN AI LÀM YOUTUBE",
+      "headline": "KHÔNG GIỎI EDIT VẪN RA VIDEO ĐỀU?",
+      "items": [
+        "Kịch bản JSON tự chia cảnh",
+        "Giọng đọc AI tiếng Việt tự động",
+        "Render video dọc 1080x1920 bằng code"
+      ],
+      "narration": "Bạn học công nghệ, bận học và không giỏi edit video? Đây là ba mảnh ghép giúp bạn tự làm YouTube Shorts hoàn toàn bằng code Python."
+    },
+    {
+      "type": "item",
+      "number": 1,
+      "title": "Kịch bản JSON",
+      "subtitle": "episodes/ep01_demo.json",
+      "card_header": "BƯỚC 01 • DỮ LIỆU ĐẦU VÀO",
+      "card_title": "Viết nội dung 1 lần, tái sử dụng mãi mãi",
+      "bullets": [
+        "Mỗi cảnh là một khối tiêu đề, gạch đầu dòng và lời thoại.",
+        "Dễ dùng ChatGPT hoặc Gemini sinh kịch bản theo khung sẵn.",
+        "Không phải mở phần mềm cắt ghép thủ công."
+      ],
+      "badge": "0 PHÚT EDIT",
+      "tags": ["Dễ tự động hóa", "Phù hợp AI & Game"],
+      "narration": "Bước một, lưu kịch bản dưới dạng file JSON. Mỗi cảnh chỉ gồm tiêu đề, vài gạch đầu dòng và lời thoại để dễ tạo hàng loạt bằng AI."
+    },
+    {
+      "type": "item",
+      "number": 2,
+      "title": "Giọng đọc TTS",
+      "subtitle": "edge-tts / VieNeu-TTS",
+      "card_header": "BƯỚC 02 • LỒNG TIẾNG & TIMING",
+      "card_title": "Tự xuất giọng tiếng Việt và mốc thời gian từng từ",
+      "bullets": [
+        "Khởi đầu bằng edge-tts miễn phí, nhẹ và siêu nhanh.",
+        "Có sẵn timestamp từng từ để chạy phụ đề nhảy chữ.",
+        "Sau này nâng cấp lên VieNeu-TTS chạy thẳng trên RTX 4060."
+      ],
+      "badge": "MIỄN PHÍ",
+      "tags": ["Tiếng Việt rõ", "Sync từng từ"],
+      "narration": "Bước hai, dùng edge TTS để tạo giọng đọc tiếng Việt miễn phí, kèm mốc thời gian chính xác từng từ. Sau này máy có GPU có thể nâng cấp sang VieNeu TTS."
+    },
+    {
+      "type": "item",
+      "number": 3,
+      "title": "Render Python",
+      "subtitle": "Pillow + FFmpeg (1080x1920)",
+      "card_header": "BƯỚC 03 • XUẤT VIDEO",
+      "card_title": "Tự vẽ slide chuyển động và ghép phụ đề sắc nét",
+      "bullets": [
+        "Tạo nền lưới, thẻ nổi, thanh tiến trình tự động 30fps.",
+        "Phụ đề vàng nổi bật đồng bộ khớp giọng nói.",
+        "Xuất thẳng file MP4 chuẩn YouTube Shorts và file SRT."
+      ],
+      "badge": "1080×1920",
+      "tags": ["Không tốn GPU", "1 câu lệnh"],
+      "narration": "Bước ba, kết hợp Pillow và FFmpeg để tự vẽ slide, ghép phụ đề vàng nổi bật rồi xuất thẳng file MP4 chuẩn dọc một nghìn không trăm tám mươi nhân một nghìn chín trăm hai mươi."
+    },
+    {
+      "type": "outro",
+      "headline": "LÀM ĐỀU ĐẶN MỖI TUẦN",
+      "summary": "Video bạn đang xem được dựng 100% bằng pipeline Python này. Chỉ cần đổi file JSON là có tập mới.",
+      "cta": "Lưu lại & thử tập đầu tiên!",
+      "note": "Bình luận ngách bạn muốn làm: AI hay Game?",
+      "narration": "Và chính video bạn đang xem cũng được dựng hoàn toàn bằng pipeline này. Hãy bình luận xem bạn muốn làm chủ đề AI hay Game ở tập tiếp theo nhé!"
+    }
+  ]
+}

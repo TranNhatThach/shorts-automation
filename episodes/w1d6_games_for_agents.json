@@ -1,0 +1,74 @@
+{
+  "id": "w1d6_games_for_agents",
+  "title": "Game không phải cho người — mà dành riêng cho AI Agent chơi? #gaming #ai #tech",
+  "channel_tag": "AI & GAME LAB",
+  "scenes": [
+    {
+      "type": "intro",
+      "kicker": "NGÀY 6 • THẾ GIỚI ẢO MỚI",
+      "headline": "KHI NGƯỜI CHƠI CHÍNH LÀ CÁC CON BOT AI",
+      "items": [
+        "Game thế giới mở giao tiếp qua REST API",
+        "AI tự farm, buôn bán và đánh hầm ngục",
+        "Sân chơi test chiến thuật cho sinh viên AI"
+      ],
+      "narration": "Nghe hơi ngược nhưng trên GitHub đang mọc lên những tựa game không thiết kế cho tay cầm, mà để các AI agent tự vào chơi và cạnh tranh."
+    },
+    {
+      "type": "item",
+      "number": 1,
+      "title": "Chronos Demo",
+      "subtitle": "github.com/enginechronos/chronos-demo",
+      "card_header": "API-FIRST MULTIPLAYER",
+      "card_title": "Toàn bộ thế giới game vận hành qua REST API",
+      "bullets": [
+        "Thay vì bấm chuột, script hoặc LLM gửi request hành động.",
+        "Tự giao dịch, chiến đấu và đi hầm ngục liên tục.",
+        "Kinh tế trong game biến động theo hành vi từng bot."
+      ],
+      "badge": "API GAME",
+      "tags": ["Multiplayer", "LLM Agents"],
+      "narration": "Ví dụ là Chronos Demo — một thế giới nhiều người chơi viết hoàn toàn quanh REST API, nơi các script và AI tự buôn bán rồi chiến đấu."
+    },
+    {
+      "type": "item",
+      "number": 2,
+      "title": "Đấu trường benchmark",
+      "subtitle": "Không còn chỉ đo điểm trên bảng câu hỏi",
+      "card_header": "TẠI SAO DÂN AI THÍCH?",
+      "card_title": "Đo khả năng lập kế hoạch dài hạn cực thật",
+      "bullets": [
+        "AI phải quản lý tài nguyên và thích nghi đối thủ thay đổi.",
+        "Thấy ngay agent nào lập luận giỏi, agent nào ngáo luật.",
+        "Vừa chơi vừa luyện lập trình API và thuật toán."
+      ],
+      "badge": "REAL TEST",
+      "tags": ["Strategy AI", "Benchmark"],
+      "narration": "Dân làm AI thích kiểu game này vì nó đo khả năng lập kế hoạch dài hạn và quản lý tài nguyên thật hơn hẳn mấy bài test câu hỏi khô khan."
+    },
+    {
+      "type": "item",
+      "number": 3,
+      "title": "Ý tưởng đồ án",
+      "subtitle": "Dùng Python + LLM tạo bot của riêng bạn",
+      "card_header": "GỢI Ý CHO SINH VIÊN CNTT",
+      "card_title": "Thử viết 1 agent tự đấu giá hoặc giữ thành",
+      "bullets": [
+        "Bắt đầu từ rule-based đơn giản rồi nâng lên LLM.",
+        "Ghi log trận đấu để vẽ biểu đồ thắng thua cực đẹp.",
+        "Rất dễ kể chuyện trong phỏng vấn thực tập AI."
+      ],
+      "badge": "CV PROJECT",
+      "tags": ["Python", "Portfolio"],
+      "narration": "Bạn hoàn toàn có thể biến nó thành đồ án nhỏ bằng Python: viết một con bot, vẽ biểu đồ tỉ lệ thắng rồi đưa thẳng vào CV thực tập."
+    },
+    {
+      "type": "outro",
+      "headline": "VỪA CHƠI GAME, VỪA HỌC AI",
+      "summary": "Học AI bằng game luôn đỡ ngán hơn đọc slide khô — và dễ ra sản phẩm demo thật.",
+      "cta": "Theo dõi để xem tổng kết tuần!",
+      "note": "Ngày 7: Tổng kết 7 ngày tự động hóa kênh",
+      "narration": "Thật sự học AI qua bài toán game vui hơn đọc lý thuyết rất nhiều. Theo dõi để xem tập tổng kết bảy ngày tự động hóa kênh nhé!"
+    }
+  ]
+}

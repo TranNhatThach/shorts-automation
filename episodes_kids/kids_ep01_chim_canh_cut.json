@@ -1,0 +1,30 @@
+{
+  "id": "kids_ep01_chim_canh_cut",
+  "title": "Vì sao chim cánh cụt có cánh mà KHÔNG biết bay? 🐧 #hoathinh #khampha #dongvat",
+  "description": "Khám phá sự thật siêu dễ thương về chim cánh cụt: vì sao đôi cánh nhỏ lại giúp chúng bơi nhanh như tàu ngầm dưới biển!\n\n#Shorts #hoathinh #khampha #dongvat #visao",
+  "tags": ["hoathinh", "khampha", "dongvat", "chimcanhcut", "visao", "Shorts"],
+  "category_id": "27",
+  "channel_tag": "KHÁM PHÁ NHÍ",
+  "scenes": [
+    {
+      "label": "VÌ SAO KHÔNG BIẾT BAY?",
+      "image": "assets/kids_ep01/scene_01.png",
+      "narration": "Đố các bạn biết, chim cánh cụt cũng có cánh và lông vũ giống chim sẻ, nhưng tại sao chúng lại chẳng bao giờ bay lên trời?"
+    },
+    {
+      "label": "BÍ MẬT #1: XƯƠNG ĐẶC",
+      "image": "assets/kids_ep01/scene_02.png",
+      "narration": "Bí mật nằm ở bộ xương của chúng! Chim bay có xương rỗng nhẹ tênh, còn chim cánh cụt lại có xương đặc nặng để dễ lặn sâu xuống nước."
+    },
+    {
+      "label": "BÍ MẬT #2: BƠI SIÊU NHANH",
+      "image": "assets/kids_ep01/scene_03.png",
+      "narration": "Đổi lại, đôi cánh nhỏ ấy đã biến thành mái chèo siêu khỏe! Dưới biển lạnh, chim cánh cụt có thể bơi vèo vèo nhanh tới ba mươi lăm cây số một giờ."
+    },
+    {
+      "label": "ĐỐ BẠN TẬP SAU!",
+      "image": "assets/kids_ep01/scene_04.png",
+      "narration": "Vậy là chúng không biết bay trên trời, nhưng lại bay cực đỉnh dưới đại dương! Bạn muốn khám phá con vật dễ thương nào tiếp theo? Bình luận ngay nhé!"
+    }
+  ]
+}
