@@ -1,5 +1,5 @@
 import { Maximize2, Trash2, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { OutputMedia } from "../lib/api";
 import { ConfirmDialog } from "./ConfirmDialog";
 
@@ -11,6 +11,15 @@ interface Props {
 export function MediaGallery({ outputs, onDelete }: Props) {
   const [lightbox, setLightbox] = useState<OutputMedia | null>(null);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox]);
 
   if (!outputs.length) {
     return (
@@ -74,6 +83,7 @@ export function MediaGallery({ outputs, onDelete }: Props) {
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
+          aria-label={`Trình phát ${lightbox.filename}`}
           onClick={() => setLightbox(null)}
         >
           <div

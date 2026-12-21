@@ -10,6 +10,15 @@ import { api, type EpisodeDetail, type EpisodeSummary, type JobDTO, type OutputM
 
 const STATUS_CHIPS = ["all", "draft", "ready", "rendered", "published", "failed"] as const;
 
+function safeExternalUrl(raw: string): string | null {
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function App() {
   const [view, setView] = useState<"episodes" | "editor" | "gallery">("episodes");
   const [channelFilter, setChannelFilter] = useState<"all" | "tech" | "kids">("all");
@@ -33,7 +42,7 @@ export function App() {
     setTimeout(() => setToastMsg((cur) => (cur === msg ? null : cur)), 3400);
   }, []);
 
-  const refreshAll = useCallback(async () => {
+  const refreshAll = useCallback(async (): Promise<boolean> => {
     try {
       const [st, eps, outs, jbs] = await Promise.all([
         api.status(),
@@ -45,8 +54,10 @@ export function App() {
       setEpisodes(eps);
       setOutputs(outs.outputs);
       setJobs(jbs);
+      return true;
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Lỗi tải dữ liệu");
+      return false;
     } finally {
       setLoading(false);
     }
@@ -69,9 +80,10 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Poll jobs & auto-refresh episodes/outputs when a running job finishes
+  // Poll jobs (skip when tab is hidden) & auto-refresh when a running job finishes
   useEffect(() => {
     const id = setInterval(() => {
+      if (document.hidden) return;
       api
         .jobs()
         .then((nextJobs) => {
@@ -164,7 +176,7 @@ export function App() {
               type="button"
               aria-label="Làm mới dữ liệu"
               title="Làm mới dữ liệu"
-              onClick={() => refreshAll().then(() => showToast("Đã làm mới dữ liệu"))}
+              onClick={() => refreshAll().then((ok) => { if (ok) showToast("Đã làm mới dữ liệu"); })}
               className="p-2 rounded-xl bg-white/90 dark:bg-[#101916] border border-slate-200 dark:border-[#1E2F29] hover:border-amber-400/70 transition cursor-pointer"
             >
               <RefreshCw className="w-4 h-4 shrink-0" />
@@ -403,9 +415,9 @@ export function App() {
                             className="flex flex-wrap items-center gap-2 shrink-0"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            {ytPub && (
+                            {ytPub && safeExternalUrl(ytPub.external_url) && (
                               <a
-                                href={ytPub.external_url}
+                                href={safeExternalUrl(ytPub.external_url)!}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-300 hover:bg-rose-500/25"

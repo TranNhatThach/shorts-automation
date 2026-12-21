@@ -27,11 +27,11 @@ export function ConfirmDialog({
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCancel();
+      if (e.key === "Escape" && !busy) onCancel();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, onCancel]);
+  }, [open, busy, onCancel]);
 
   if (!open) return null;
 
@@ -41,7 +41,9 @@ export function ConfirmDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
-      onClick={onCancel}
+      onClick={() => {
+        if (!busy) onCancel();
+      }}
     >
       <div
         className="w-full max-w-md rounded-3xl bg-white dark:bg-[#101916] border border-slate-200 dark:border-[#1E2F29] shadow-2xl p-6 space-y-4 animate-fade-up"
@@ -87,8 +89,8 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={busy}
-            className={`px-4 py-2 rounded-xl text-sm font-bold text-white hover:opacity-90 disabled:opacity-50 cursor-pointer ${
-              danger ? "bg-rose-600" : "bg-amber-500 text-slate-950"
+            className={`px-4 py-2 rounded-xl text-sm font-bold hover:opacity-90 disabled:opacity-50 cursor-pointer ${
+              danger ? "bg-rose-600 text-white" : "bg-amber-500 text-slate-950"
             }`}
           >
             {busy ? "Đang xử lý…" : confirmLabel}

@@ -69,25 +69,21 @@ export function StoryboardEditor({ episode, voices, onSave, onRender, onPublish,
   };
 
   const addScene = () => {
-    setScenes((prev) => {
-      const nextIdx = prev.length;
-      setActiveSceneIdx(nextIdx);
-      return [
-        ...prev,
-        {
-          position: nextIdx,
-          scene_type: episode.channel_type === "kids" ? "cartoon" : "item",
-          label: `CẢNH ${nextIdx + 1}`,
-          headline: "",
-          narration: "Lời thoại cảnh mới...",
-          image_path:
-            episode.channel_type === "kids"
-              ? `assets/${episode.slug}/scene_${String(nextIdx + 1).padStart(2, "0")}.png`
-              : "",
-          extra_json: {},
-        },
-      ];
-    });
+    const nextIdx = scenes.length;
+    const newScene: SceneDTO = {
+      position: nextIdx,
+      scene_type: episode.channel_type === "kids" ? "cartoon" : "item",
+      label: `CẢNH ${nextIdx + 1}`,
+      headline: "",
+      narration: "Lời thoại cảnh mới...",
+      image_path:
+        episode.channel_type === "kids"
+          ? `assets/${episode.slug}/scene_${String(nextIdx + 1).padStart(2, "0")}.png`
+          : "",
+      extra_json: {},
+    };
+    setScenes((prev) => [...prev, newScene]);
+    setActiveSceneIdx(nextIdx);
   };
 
   const removeScene = (idx: number) => {
@@ -343,8 +339,9 @@ export function StoryboardEditor({ episode, voices, onSave, onRender, onPublish,
               const wc = sc.narration.trim() ? sc.narration.trim().split(/\s+/).length : 0;
               return (
                 <div
-                  key={`${episode.slug}-scene-${idx}`}
+                  key={sc.id ?? `${episode.slug}-new-${sc.position}`}
                   onClick={() => setActiveSceneIdx(idx)}
+                  onFocusCapture={() => setActiveSceneIdx(idx)}
                   className={`rounded-2xl bg-white dark:bg-[#101916] border p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2.5 transition cursor-pointer ${
                     isSelected
                       ? "border-amber-400 ring-1 ring-amber-400/40"

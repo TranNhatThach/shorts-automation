@@ -14,6 +14,12 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        var t = localStorage.getItem("studio_theme");
+        if (t !== "light") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-[#F6F8FA] text-slate-900 dark:bg-[#090F0D] dark:text-slate-100 antialiased selection:bg-amber-400/30 selection:text-slate-950 dark:selection:text-amber-100 transition-colors duration-200">
     <div id="root"></div>

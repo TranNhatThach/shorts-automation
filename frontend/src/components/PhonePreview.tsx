@@ -69,7 +69,7 @@ export function PhonePreview({
             <video
               controls
               preload="metadata"
-              src={`/media/${slug}.mp4`}
+              src={`/media/${encodeURIComponent(slug)}.mp4`}
               className="w-full h-full object-cover bg-black"
             />
           ) : (
