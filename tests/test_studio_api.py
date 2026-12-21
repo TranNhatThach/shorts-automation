@@ -55,6 +55,26 @@ def test_episode_validation_and_roundtrip(tmp_path: Path, monkeypatch):
     )
     assert r_inv.status_code == 422
 
+    # Reject path traversal in episode id and kids image path
+    r_bad_id = test_client.post(
+        "/api/episodes/tech",
+        json={"filename": "bad_id.json", "content": {"id": "../evil", "title": "Evil", "scenes": [{"narration": "hi"}]}},
+    )
+    assert r_bad_id.status_code == 422
+
+    r_bad_img = test_client.post(
+        "/api/episodes/kids",
+        json={"filename": "bad_img.json", "content": {"id": "ok_id", "title": "Kids", "scenes": [{"image": "../../.env", "narration": "hi"}]}},
+    )
+    assert r_bad_img.status_code == 422
+
+    # Reject argument injection in render voice
+    r_bad_voice = test_client.post(
+        "/api/jobs/render",
+        json={"kind": "tech", "filename": "unit_ep.json", "voice": "--help"},
+    )
+    assert r_bad_voice.status_code == 422
+
     # Create valid episode, read back, and update
     valid = {
         "id": "unit_ep",

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -112,7 +113,9 @@ def run_pipeline(
 ) -> Path:
     t0 = time.perf_counter()
     episode: Dict[str, Any] = json.loads(episode_path.read_text(encoding="utf-8"))
-    ep_id = episode.get("id", episode_path.stem)
+    ep_id = str(episode.get("id", episode_path.stem)).strip()
+    if not re.match(r"^[A-Za-z0-9_\-]+$", ep_id):
+        raise ValueError(f"Unsafe episode id: {ep_id!r}")
     channel_tag = episode.get("channel_tag", "AI & CODE SHORTS")
     scenes_data: List[Dict[str, Any]] = episode["scenes"]
 

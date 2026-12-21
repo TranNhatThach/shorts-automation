@@ -24,6 +24,7 @@ import http.server
 import json
 import os
 import secrets
+import tempfile
 import time
 import urllib.parse
 import webbrowser
@@ -162,9 +163,10 @@ def _save_tokens(token_data: Dict[str, object], path: Path = TOKEN_PATH) -> None
         payload["refresh_expires_at"] = now + float(payload["refresh_expires_in"])
     payload["saved_at"] = now
 
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(path)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=str(path.parent), suffix=".tmp", delete=False) as tf:
+        tf.write(json.dumps(payload, indent=2, ensure_ascii=False))
+        tmp_path = Path(tf.name)
+    tmp_path.replace(path)
 
 
 def _load_tokens(path: Path = TOKEN_PATH) -> Dict[str, object]:
@@ -463,7 +465,17 @@ def upload_video(
                 "Content-Range": f"bytes {start}-{end}/{spec.video_size}",
             }
             print(f"[TikTok] Đang đẩy chunk {idx}/{spec.total_chunk_count} ({put_headers['Content-Range']})...")
-            put_resp = requests.put(upload_url, data=chunk, headers=put_headers, timeout=180)
+            put_resp = None
+            for attempt in range(1, 4):
+                try:
+                    put_resp = requests.put(upload_url, data=chunk, headers=put_headers, timeout=180)
+                    break
+                except (requests.exceptions.ConnectTimeout, requests.exceptions.ConnectionError) as exc:
+                    if attempt == 3:
+                        raise
+                    print(f"   [warn] Lỗi kết nối khi đẩy chunk ({type(exc).__name__}), thử lại {attempt + 1}/3...")
+                    time.sleep(2.0 * attempt)
+            assert put_resp is not None
             if put_resp.status_code not in (200, 201, 206):
                 raise RuntimeError(
                     f"Upload chunk {idx} lỗi HTTP {put_resp.status_code}: {put_resp.text[:500]}"

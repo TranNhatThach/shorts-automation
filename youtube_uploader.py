@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import time
 from pathlib import Path
@@ -115,6 +114,7 @@ def upload_short(
     privacy_status: str = "public",
     category_id: str = DEFAULT_CATEGORY_ID,
     contains_synthetic_media: bool = True,
+    made_for_kids: bool = False,
     dry_run: bool = False,
 ) -> Dict[str, object]:
     if not video_path.exists():
@@ -124,10 +124,11 @@ def upload_short(
 
     clean_title = title.strip()
     if "#shorts" not in clean_title.lower():
-        clean_title = f"{clean_title} #Shorts"
-    clean_title = clean_title[:100]
+        clean_title = f"{clean_title[:92].rstrip()} #Shorts"
+    else:
+        clean_title = clean_title[:100]
 
-    clean_desc = (description.strip() or f"{title.strip()}\n\n#Shorts #AI #Gaming")[:5000]
+    clean_desc = (description.strip() or f"{title.strip()}\n\n#Shorts")[:5000]
     clean_tags = _extract_tags(clean_title, tags)
     size_mb = round(video_path.stat().st_size / (1024 * 1024), 2)
 
@@ -142,7 +143,7 @@ def upload_short(
         },
         "status": {
             "privacyStatus": privacy_status,
-            "selfDeclaredMadeForKids": False,
+            "selfDeclaredMadeForKids": made_for_kids,
             "containsSyntheticMedia": contains_synthetic_media,
         },
     }

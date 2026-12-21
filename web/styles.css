@@ -110,6 +110,7 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
+  min-width: 0;
 }
 
 .stats-grid {
@@ -276,16 +277,26 @@ body {
   margin-bottom: 10px;
 }
 
-.video-name { font-weight: 700; word-break: break-all; margin-bottom: 4px; }
+.video-name {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
 
 .queues-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
   gap: 16px;
   margin-bottom: 16px;
 }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap {
+  overflow-x: auto;
+  scrollbar-color: var(--border) var(--bg-elev);
+  scrollbar-width: thin;
+}
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .data-table th, .data-table td {
   text-align: left;

@@ -3,13 +3,34 @@ const state = {
   episodes: { tech: [], kids: [] },
   selected: null,
   pollTimer: null,
+  toastTimer: null,
+  hadRunningJobs: false,
 };
+
+function escapeHtml(val) {
+  return String(val ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function safeHttpsUrl(url) {
+  try {
+    const parsed = new URL(String(url));
+    return parsed.protocol === "https:" ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
 
 function toast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
   el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 3200);
+  if (state.toastTimer) clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
 async function api(url, opts = {}) {
@@ -23,7 +44,7 @@ async function api(url, opts = {}) {
 }
 
 function badgeHtml(status) {
-  const s = String(status || "unknown");
+  const s = escapeHtml(status || "unknown");
   if (["uploaded", "done", "ok"].includes(s)) return `<span class="badge badge-ok">${s}</span>`;
   if (["running", "rendered", "pending"].includes(s)) return `<span class="badge badge-warn">${s}</span>`;
   if (["failed", "error"].includes(s)) return `<span class="badge badge-err">${s}</span>`;
@@ -37,22 +58,22 @@ async function loadStatus() {
     <div class="card">
       <div class="stat-label">YouTube Shorts API</div>
       <div class="stat-value">${data.youtube.token_ready ? "Đã kết nối" : "Chưa xác thực"}</div>
-      <div class="stat-sub">Hoạt hình đã đăng: <strong>${data.queues.kids_uploaded}/${data.queues.kids_total}</strong></div>
+      <div class="stat-sub">Hoạt hình đã đăng: <strong>${Number(data.queues.kids_uploaded)}/${Number(data.queues.kids_total)}</strong></div>
     </div>
     <div class="card">
       <div class="stat-label">TikTok Content API</div>
       <div class="stat-value">${data.tiktok.token_ready ? "Đã kết nối" : "Chưa xác thực"}</div>
-      <div class="stat-sub">Bản nháp đã đẩy: <strong>${data.queues.tiktok_uploaded}/${data.queues.tiktok_total}</strong> (${data.tiktok.default_mode})</div>
+      <div class="stat-sub">Bản nháp đã đẩy: <strong>${Number(data.queues.tiktok_uploaded)}/${Number(data.queues.tiktok_total)}</strong> (${escapeHtml(data.tiktok.default_mode)})</div>
     </div>
     <div class="card">
       <div class="stat-label">Thư viện Output</div>
-      <div class="stat-value">${data.storage.rendered_mp4_count} video</div>
-      <div class="stat-sub">Dung lượng output/: <strong>${data.storage.output_mb} MB</strong></div>
+      <div class="stat-value">${Number(data.storage.rendered_mp4_count)} video</div>
+      <div class="stat-sub">Dung lượng output/: <strong>${escapeHtml(data.storage.output_mb)} MB</strong></div>
     </div>
     <div class="card">
       <div class="stat-label">Dung lượng ổ đĩa</div>
-      <div class="stat-value">D: ${data.storage.d_free_gb ?? "?"} GB</div>
-      <div class="stat-sub">Ổ C còn trống: <strong>${data.storage.c_free_gb ?? "?"} GB</strong></div>
+      <div class="stat-value">D: ${escapeHtml(data.storage.d_free_gb ?? "?")} GB</div>
+      <div class="stat-sub">Ổ C còn trống: <strong>${escapeHtml(data.storage.c_free_gb ?? "?")} GB</strong></div>
     </div>
   `;
 
@@ -84,21 +105,21 @@ function renderEpisodeList() {
     const btn = document.createElement("button");
     btn.className = "ep-item" + (state.selected && state.selected.filename === ep.filename && state.selected.kind === ep.kind ? " active" : "");
     btn.innerHTML = `
-      <div class="ep-title">${ep.title}</div>
+      <div class="ep-title">${escapeHtml(ep.title)}</div>
       <div class="ep-meta">
-        <span>${ep.filename}</span>
-        <span>${ep.scene_count} cảnh · ${ep.word_count} từ</span>
+        <span>${escapeHtml(ep.filename)}</span>
+        <span>${Number(ep.scene_count)} cảnh · ${Number(ep.word_count)} từ</span>
         ${ep.mp4_exists ? '<span class="badge badge-ok">MP4 sẵn</span>' : ""}
-        ${ep.missing_art > 0 ? `<span class="badge badge-warn">Thiếu ${ep.missing_art} ảnh</span>` : ""}
+        ${ep.missing_art > 0 ? `<span class="badge badge-warn">Thiếu ${Number(ep.missing_art)} ảnh</span>` : ""}
       </div>
     `;
-    btn.onclick = () => openEpisode(ep.kind, ep.filename);
+    btn.onclick = () => openEpisode(ep.kind, ep.filename).catch((e) => toast(e.message));
     list.appendChild(btn);
   }
 }
 
 async function openEpisode(kind, filename) {
-  const res = await api(`/api/episodes/${kind}/${filename}`);
+  const res = await api(`/api/episodes/${encodeURIComponent(kind)}/${encodeURIComponent(filename)}`);
   state.selected = { kind, filename };
   document.getElementById("editor-title").textContent = `${kind === "kids" ? "🎨" : "🤖"} ${filename}`;
   document.getElementById("episode-editor").value = JSON.stringify(res.content, null, 2);
@@ -118,7 +139,7 @@ async function saveCurrentEpisode() {
     toast("JSON không hợp lệ: " + err.message);
     return;
   }
-  await api(`/api/episodes/${state.selected.kind}/${state.selected.filename}`, {
+  await api(`/api/episodes/${encodeURIComponent(state.selected.kind)}/${encodeURIComponent(state.selected.filename)}`, {
     method: "PUT",
     body: JSON.stringify({ content: parsed }),
   });
@@ -152,7 +173,7 @@ async function createStarterEpisode() {
           { type: "outro", headline: "THEO DÕI KÊNH NHÉ", summary: "Tóm tắt ngắn gọn giá trị video.", cta: "Bình luận bên dưới!", note: "Hẹn tập tiếp theo!", narration: "Cảm ơn bạn đã xem, bình luận chủ đề tiếp theo bên dưới nhé!" },
         ],
       };
-  await api(`/api/episodes/${state.kind}`, {
+  await api(`/api/episodes/${encodeURIComponent(state.kind)}`, {
     method: "POST",
     body: JSON.stringify({ filename, content: template }),
   });
@@ -186,10 +207,13 @@ async function loadOutputs() {
   for (const v of outputs) {
     const card = document.createElement("div");
     card.className = "card video-card";
+    const safeName = escapeHtml(v.filename);
+    const safeVideo = escapeHtml(v.video_url);
+    const safePreview = v.preview_url ? escapeHtml(v.preview_url) : "";
     card.innerHTML = `
-      <video controls preload="metadata" src="${v.video_url}" ${v.preview_url ? `poster="${v.preview_url}"` : ""}></video>
-      <div class="video-name">${v.filename}</div>
-      <div class="stat-sub" style="margin-bottom:10px">${v.size_mb} MB</div>
+      <video controls preload="metadata" src="${safeVideo}" ${safePreview ? `poster="${safePreview}"` : ""}></video>
+      <div class="video-name" title="${safeName}">${safeName}</div>
+      <div class="stat-sub" style="margin-bottom:10px">${escapeHtml(v.size_mb)} MB</div>
       <div class="btn-group">
         <button class="btn btn-primary btn-sm" data-pub="youtube">📺 Đăng YouTube</button>
         <button class="btn btn-accent btn-sm" data-pub="tiktok">🎵 Nháp TikTok</button>
@@ -197,29 +221,41 @@ async function loadOutputs() {
       </div>
     `;
     card.querySelector('[data-pub="youtube"]').onclick = async () => {
-      const title = prompt("Tiêu đề YouTube Shorts:", v.stem) || v.stem;
-      const job = await api("/api/jobs/publish", {
-        method: "POST",
-        body: JSON.stringify({ filename: v.filename, platform: "youtube", title, privacy: "public" }),
-      });
-      toast(`Đang đăng YouTube (Job ${job.id})`);
-      switchTab("queues");
-      await loadJobs();
+      try {
+        const title = prompt("Tiêu đề YouTube Shorts:", v.stem) || v.stem;
+        const job = await api("/api/jobs/publish", {
+          method: "POST",
+          body: JSON.stringify({ filename: v.filename, platform: "youtube", title, privacy: "public" }),
+        });
+        toast(`Đang đăng YouTube (Job ${job.id})`);
+        switchTab("queues");
+        await loadJobs();
+      } catch (e) {
+        toast(e.message);
+      }
     };
     card.querySelector('[data-pub="tiktok"]').onclick = async () => {
-      const job = await api("/api/jobs/publish", {
-        method: "POST",
-        body: JSON.stringify({ filename: v.filename, platform: "tiktok", tiktok_mode: "inbox" }),
-      });
-      toast(`Đang đẩy nháp TikTok (Job ${job.id})`);
-      switchTab("queues");
-      await loadJobs();
+      try {
+        const job = await api("/api/jobs/publish", {
+          method: "POST",
+          body: JSON.stringify({ filename: v.filename, platform: "tiktok", tiktok_mode: "inbox" }),
+        });
+        toast(`Đang đẩy nháp TikTok (Job ${job.id})`);
+        switchTab("queues");
+        await loadJobs();
+      } catch (e) {
+        toast(e.message);
+      }
     };
     card.querySelector('[data-del="1"]').onclick = async () => {
-      if (!confirm(`Xóa ${v.filename} khỏi thư mục output/?`)) return;
-      await api(`/api/outputs/${v.filename}`, { method: "DELETE" });
-      toast(`Đã xóa ${v.filename}`);
-      await Promise.all([loadOutputs(), loadStatus(), loadEpisodes()]);
+      try {
+        if (!confirm(`Xóa ${v.filename} khỏi thư mục output/?`)) return;
+        await api(`/api/outputs/${encodeURIComponent(v.filename)}`, { method: "DELETE" });
+        toast(`Đã xóa ${v.filename}`);
+        await Promise.all([loadOutputs(), loadStatus(), loadEpisodes()]);
+      } catch (e) {
+        toast(e.message);
+      }
     };
     grid.appendChild(card);
   }
@@ -228,25 +264,32 @@ async function loadOutputs() {
 async function loadQueues() {
   const { kids_queue, tiktok_queue } = await api("/api/queues");
   document.getElementById("kids-queue-body").innerHTML = kids_queue.length
-    ? kids_queue.map((q) => `
-      <tr>
-        <td>#${q.day}</td>
-        <td>${q.episode}</td>
-        <td>${badgeHtml(q.status)}</td>
-        <td>${q.youtube_url ? `<a href="${q.youtube_url}" target="_blank" rel="noopener">Mở Shorts ↗</a>` : "—"}</td>
-      </tr>
-    `).join("")
+    ? kids_queue.map((q) => {
+        const href = q.youtube_url ? safeHttpsUrl(q.youtube_url) : null;
+        return `
+          <tr>
+            <td>#${Number(q.day)}</td>
+            <td>${escapeHtml(q.episode)}</td>
+            <td>${badgeHtml(q.status)}</td>
+            <td>${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">Mở Shorts ↗</a>` : "—"}</td>
+          </tr>
+        `;
+      }).join("")
     : `<tr><td colspan="4" class="muted">Chưa có dữ liệu hàng đợi.</td></tr>`;
 
   document.getElementById("tiktok-queue-body").innerHTML = tiktok_queue.length
-    ? tiktok_queue.map((q) => `
-      <tr>
-        <td>#${q.day}</td>
-        <td>${q.episode}</td>
-        <td>${badgeHtml(q.status)}</td>
-        <td><code>${q.tiktok_publish_id || "—"}</code></td>
-      </tr>
-    `).join("")
+    ? tiktok_queue.map((q) => {
+        const pub = q.tiktok_publish_id ? String(q.tiktok_publish_id) : "";
+        const shortPub = pub.length > 22 ? `${pub.slice(0, 12)}…${pub.slice(-6)}` : pub;
+        return `
+          <tr>
+            <td>#${Number(q.day)}</td>
+            <td>${escapeHtml(q.episode)}</td>
+            <td>${badgeHtml(q.status)}</td>
+            <td><code title="${escapeHtml(pub)}">${escapeHtml(shortPub || "—")}</code></td>
+          </tr>
+        `;
+      }).join("")
     : `<tr><td colspan="4" class="muted">Chưa có dữ liệu hàng đợi.</td></tr>`;
 }
 
@@ -258,6 +301,13 @@ async function loadJobs() {
   badge.className = running ? "badge badge-warn" : "badge badge-ok";
   badge.textContent = running ? "Đang chạy…" : "Sẵn sàng";
 
+  if (state.hadRunningJobs && !running) {
+    state.hadRunningJobs = false;
+    Promise.all([loadStatus(), loadOutputs(), loadQueues(), loadEpisodes()]).catch(() => {});
+  } else {
+    state.hadRunningJobs = running;
+  }
+
   if (!jobs.length) {
     container.innerHTML = `<div class="empty-state">Chưa có tiến trình nào chạy trong phiên này.</div>`;
     return;
@@ -265,10 +315,10 @@ async function loadJobs() {
   container.innerHTML = jobs.map((j) => `
     <div class="job-item">
       <div class="pane-header" style="margin-bottom:4px">
-        <strong>${j.label}</strong>
-        <span>${badgeHtml(j.status)} <small class="muted">#${j.id}</small></span>
+        <strong>${escapeHtml(j.label)}</strong>
+        <span>${badgeHtml(j.status)} <small class="muted">#${escapeHtml(j.id)}</small></span>
       </div>
-      <pre class="job-log">${(j.logs || []).join("\n") || "(chưa có log)"}</pre>
+      <pre class="job-log">${escapeHtml((j.logs || []).join("\n") || "(chưa có log)")}</pre>
     </div>
   `).join("");
 }
@@ -303,38 +353,50 @@ document.querySelectorAll(".pill").forEach((btn) => {
 
 document.querySelectorAll("[data-queue-target]").forEach((btn) => {
   btn.onclick = async () => {
-    const target = btn.dataset.queueTarget;
-    const dry_run = btn.dataset.dry === "true";
-    const job = await api("/api/jobs/queue-next", {
-      method: "POST",
-      body: JSON.stringify({ target, dry_run }),
-    });
-    toast(`Đã khởi chạy hàng đợi (${target}${dry_run ? " dry-run" : ""})`);
-    switchTab("queues");
-    await loadJobs();
+    try {
+      const target = btn.dataset.queueTarget;
+      const dry_run = btn.dataset.dry === "true";
+      await api("/api/jobs/queue-next", {
+        method: "POST",
+        body: JSON.stringify({ target, dry_run }),
+      });
+      toast(`Đã khởi chạy hàng đợi (${target}${dry_run ? " dry-run" : ""})`);
+      switchTab("queues");
+      await loadJobs();
+    } catch (e) {
+      toast(e.message);
+    }
   };
 });
 
-document.getElementById("btn-refresh").onclick = () => refreshAll().then(() => toast("Đã làm mới dữ liệu"));
+document.getElementById("btn-refresh").onclick = () => refreshAll().then(() => toast("Đã làm mới dữ liệu")).catch((e) => toast(e.message));
 document.getElementById("btn-save-ep").onclick = () => saveCurrentEpisode().catch((e) => toast(e.message));
 document.getElementById("btn-new-ep").onclick = () => createStarterEpisode().catch((e) => toast(e.message));
 document.getElementById("btn-render-ep").onclick = () => renderCurrentEpisode().catch((e) => toast(e.message));
 document.getElementById("btn-cleanup").onclick = async () => {
-  const res = await api("/api/outputs/cleanup", {
-    method: "POST",
-    body: JSON.stringify({ delete_build_dirs: true, delete_uploaded_mp4s: false }),
-  });
-  toast(`Đã dọn ${res.count} thư mục tạm`);
-  await refreshAll();
+  try {
+    const res = await api("/api/outputs/cleanup", {
+      method: "POST",
+      body: JSON.stringify({ delete_build_dirs: true, delete_uploaded_mp4s: false }),
+    });
+    toast(`Đã dọn ${res.count} thư mục tạm`);
+    await refreshAll();
+  } catch (e) {
+    toast(e.message);
+  }
 };
 document.getElementById("btn-clean-uploaded").onclick = async () => {
-  if (!confirm("Xóa các file MP4 đã đăng trong output/ để giải phóng dung lượng?")) return;
-  const res = await api("/api/outputs/cleanup", {
-    method: "POST",
-    body: JSON.stringify({ delete_build_dirs: true, delete_uploaded_mp4s: true }),
-  });
-  toast(`Đã dọn ${res.count} file/thư mục`);
-  await refreshAll();
+  try {
+    if (!confirm("Xóa các file MP4 đã đăng trong output/ để giải phóng dung lượng?")) return;
+    const res = await api("/api/outputs/cleanup", {
+      method: "POST",
+      body: JSON.stringify({ delete_build_dirs: true, delete_uploaded_mp4s: true }),
+    });
+    toast(`Đã dọn ${res.count} file/thư mục`);
+    await refreshAll();
+  } catch (e) {
+    toast(e.message);
+  }
 };
 
 refreshAll().catch((e) => toast(e.message));

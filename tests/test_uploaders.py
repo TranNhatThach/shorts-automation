@@ -65,8 +65,9 @@ def test_youtube_tags_and_dry_run(tmp_path: Path):
 
     fake_mp4 = tmp_path / "short.mp4"
     fake_mp4.write_bytes(b"0" * 4096)
-    res = upload_short(fake_mp4, title="Test title", privacy_status="public", dry_run=True)
+    res = upload_short(fake_mp4, title="A" * 98, privacy_status="public", made_for_kids=True, dry_run=True)
     assert res["dry_run"] is True
-    assert "#Shorts" in res["body"]["snippet"]["title"]
+    assert res["body"]["snippet"]["title"].endswith("#Shorts")
+    assert len(res["body"]["snippet"]["title"]) <= 100
     assert res["body"]["status"]["privacyStatus"] == "public"
-    assert res["body"]["status"]["selfDeclaredMadeForKids"] is False
+    assert res["body"]["status"]["selfDeclaredMadeForKids"] is True

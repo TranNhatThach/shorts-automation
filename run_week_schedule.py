@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import tempfile
 from pathlib import Path
 from typing import Dict, List
 
@@ -30,9 +31,10 @@ def load_queue() -> List[Dict[str, object]]:
 
 
 def save_queue(queue: List[Dict[str, object]]) -> None:
-    tmp = QUEUE_PATH.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(queue, indent=2, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(QUEUE_PATH)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=str(QUEUE_PATH.parent), suffix=".tmp", delete=False) as tf:
+        tf.write(json.dumps(queue, indent=2, ensure_ascii=False))
+        tmp_path = Path(tf.name)
+    tmp_path.replace(QUEUE_PATH)
 
 
 def show_status(queue: List[Dict[str, object]]) -> None:
@@ -68,7 +70,7 @@ def process_item(
             tempo=tempo,
             ref_audio=None,
         )
-        item["output_mp4"] = str(out_mp4.relative_to(BASE_DIR))
+        item["output_mp4"] = out_mp4.relative_to(BASE_DIR).as_posix()
         if item["status"] == "pending":
             item["status"] = "rendered"
 
@@ -103,7 +105,8 @@ def process_item(
         else:
             tk_res = upload_video(video_path=out_mp4, mode=tiktok_mode, title=title, dry_run=False)
             item["tiktok_publish_id"] = tk_res.get("publish_id")
-            item["status"] = "uploaded"
+            if target == "tiktok" or (target == "both" and item.get("youtube_url")):
+                item["status"] = "uploaded"
 
 
 def main() -> None:

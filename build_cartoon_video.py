@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 from typing import Any, Dict, List
@@ -44,20 +45,30 @@ def run_cartoon_pipeline(
 ) -> Path:
     t0 = time.perf_counter()
     ep: Dict[str, Any] = json.loads(episode_path.read_text(encoding="utf-8"))
-    ep_id = ep.get("id", episode_path.stem)
+    ep_id = str(ep.get("id", episode_path.stem)).strip()
+    if not re.match(r"^[A-Za-z0-9_\-]+$", ep_id):
+        raise ValueError(f"Unsafe episode id: {ep_id!r}")
     channel_tag = ep.get("channel_tag", "KHÁM PHÁ NHÍ")
     scenes_data: List[Dict[str, Any]] = ep["scenes"]
 
     work_dir = OUTPUT_DIR / f"_build_{ep_id}"
     work_dir.mkdir(parents=True, exist_ok=True)
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    assets_root = (BASE_DIR / "assets").resolve()
 
     print(f"[1/4] Synthesizing {len(scenes_data)} cartoon scenes (engine={engine}, voice={voice}, tempo={tempo})...")
     scene_audios: List[SceneAudio] = []
+    resolved_images: List[Path] = []
     for i, sc_data in enumerate(scenes_data):
-        img_path = BASE_DIR / sc_data["image"]
+        raw_img = str(sc_data["image"])
+        if Path(raw_img).is_absolute():
+            raise ValueError(f"Absolute image path not allowed in scene {i + 1}: {raw_img!r}")
+        img_path = (BASE_DIR / raw_img).resolve()
+        if assets_root not in img_path.parents:
+            raise ValueError(f"Image path escapes assets/ directory in scene {i + 1}: {raw_img!r}")
         if not img_path.exists():
             raise FileNotFoundError(f"Missing cartoon artwork for scene {i + 1}: {img_path}")
+        resolved_images.append(img_path)
         sa = synthesize_scene(
             text=sc_data["narration"].strip(),
             out_path=work_dir / f"scene_{i:02d}.wav",
@@ -82,7 +93,7 @@ def run_cartoon_pipeline(
             CartoonScene(
                 index=i,
                 data=sc_data,
-                image_path=BASE_DIR / sc_data["image"],
+                image_path=resolved_images[i],
                 start=scene_start,
                 audio_start=audio_start,
                 audio_end=audio_end,
@@ -139,6 +150,7 @@ def main() -> None:
             privacy_status=args.privacy,
             category_id=meta.get("category_id", "27"),  # Education
             contains_synthetic_media=True,
+            made_for_kids=args.made_for_kids,
         )
 
 

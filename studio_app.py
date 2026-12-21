@@ -1,4 +1,4 @@
-"""Interactive Web Studio for Shorts Automation (FastAPI + Vanilla SPA).
+r"""Interactive Web Studio for Shorts Automation (FastAPI + Vanilla SPA).
 
 Run:
     .\.venv\Scripts\python.exe studio_app.py
@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import uuid
@@ -35,6 +36,9 @@ WEEK1_QUEUE_PATH = BASE_DIR / "week1_queue.json"
 KIDS_QUEUE_PATH = BASE_DIR / "youtube_kids_queue.json"
 
 SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9_\-]+\.(json|mp4|png|srt)$")
+SAFE_ID_RE = re.compile(r"^[A-Za-z0-9_\-]+$")
+MAX_STORED_JOBS = 50
+MAX_LOG_LINES = 500
 VOICES_PRESET = [
     "Hải Đăng",
     "Trúc Ly",
@@ -77,6 +81,7 @@ class JobRecord:
 class JobManager:
     def __init__(self) -> None:
         self._lock = threading.Lock()
+        self._exec_sem = threading.Semaphore(1)
         self._jobs: Dict[str, JobRecord] = {}
 
     def start(self, kind: str, label: str, command: List[str]) -> JobRecord:
@@ -84,6 +89,11 @@ class JobManager:
         rec = JobRecord(id=job_id, kind=kind, label=label, command=command)
         with self._lock:
             self._jobs[job_id] = rec
+            if len(self._jobs) > MAX_STORED_JOBS:
+                oldest = sorted(self._jobs.values(), key=lambda j: j.created_at)[:-MAX_STORED_JOBS]
+                for old in oldest:
+                    if old.status != "running":
+                        self._jobs.pop(old.id, None)
         t = threading.Thread(target=self._run, args=(rec,), daemon=True)
         t.start()
         return rec
@@ -91,32 +101,35 @@ class JobManager:
     def _run(self, rec: JobRecord) -> None:
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
-        try:
-            proc = subprocess.Popen(
-                rec.command,
-                cwd=str(BASE_DIR),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                env=env,
-            )
-            assert proc.stdout is not None
-            for line in proc.stdout:
+        with self._exec_sem:
+            try:
+                proc = subprocess.Popen(
+                    rec.command,
+                    cwd=str(BASE_DIR),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    env=env,
+                )
+                assert proc.stdout is not None
+                for line in proc.stdout:
+                    with self._lock:
+                        rec.logs.append(line.rstrip("\r\n"))
+                        if len(rec.logs) > MAX_LOG_LINES:
+                            rec.logs = rec.logs[-MAX_LOG_LINES:]
+                rc = proc.wait()
                 with self._lock:
-                    rec.logs.append(line.rstrip("\r\n"))
-            rc = proc.wait()
-            with self._lock:
-                rec.exit_code = rc
-                rec.status = "done" if rc == 0 else "failed"
-                rec.finished_at = time.time()
-        except Exception as exc:
-            with self._lock:
-                rec.logs.append(f"[ERROR] {exc}")
-                rec.exit_code = -1
-                rec.status = "failed"
-                rec.finished_at = time.time()
+                    rec.exit_code = rc
+                    rec.status = "done" if rc == 0 else "failed"
+                    rec.finished_at = time.time()
+            except Exception as exc:
+                with self._lock:
+                    rec.logs.append(f"[ERROR] {exc}")
+                    rec.exit_code = -1
+                    rec.status = "failed"
+                    rec.finished_at = time.time()
 
     def list_jobs(self) -> List[Dict[str, Any]]:
         with self._lock:
@@ -150,18 +163,25 @@ def _safe_file(directory: Path, filename: str) -> Path:
 
 
 def _validate_episode_payload(payload: Dict[str, Any], kind: str) -> None:
-    if not isinstance(payload.get("id"), str) or not payload["id"].strip():
-        raise HTTPException(status_code=422, detail="Episode JSON must include non-empty string 'id'.")
+    ep_id = payload.get("id")
+    if not isinstance(ep_id, str) or not SAFE_ID_RE.match(ep_id.strip()):
+        raise HTTPException(status_code=422, detail="Episode 'id' must match ^[A-Za-z0-9_-]+$.")
     if not isinstance(payload.get("title"), str) or not payload["title"].strip():
         raise HTTPException(status_code=422, detail="Episode JSON must include non-empty string 'title'.")
     scenes = payload.get("scenes")
     if not isinstance(scenes, list) or not scenes:
         raise HTTPException(status_code=422, detail="Episode JSON must include non-empty list 'scenes'.")
+    assets_root = (BASE_DIR / "assets").resolve()
     for idx, sc in enumerate(scenes, start=1):
         if not isinstance(sc, dict) or not str(sc.get("narration", "")).strip():
             raise HTTPException(status_code=422, detail=f"Scene {idx} is missing non-empty 'narration'.")
-        if kind == "kids" and not str(sc.get("image", "")).strip():
-            raise HTTPException(status_code=422, detail=f"Cartoon scene {idx} is missing 'image' path.")
+        if kind == "kids":
+            raw_img = str(sc.get("image", "")).strip()
+            if not raw_img or Path(raw_img).is_absolute():
+                raise HTTPException(status_code=422, detail=f"Cartoon scene {idx} must use a relative 'image' path under assets/.")
+            resolved_img = (BASE_DIR / raw_img).resolve()
+            if assets_root not in resolved_img.parents:
+                raise HTTPException(status_code=422, detail=f"Cartoon scene {idx} 'image' path escapes assets/ directory.")
 
 
 def _read_json_list(path: Path) -> List[Dict[str, Any]]:
@@ -333,9 +353,10 @@ def create_app() -> FastAPI:
         target = _safe_file(_episode_dir(kind), filename)
         _validate_episode_payload(req.content, kind)
         target.parent.mkdir(parents=True, exist_ok=True)
-        tmp = target.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(req.content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        tmp.replace(target)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=str(target.parent), suffix=".tmp", delete=False) as tf:
+            tf.write(json.dumps(req.content, indent=2, ensure_ascii=False) + "\n")
+            tmp_path = Path(tf.name)
+        tmp_path.replace(target)
         return {"saved": True, "filename": filename}
 
     @app.post("/api/episodes/{kind}")
@@ -422,6 +443,9 @@ def create_app() -> FastAPI:
 
     @app.post("/api/jobs/render")
     def api_job_render(req: RenderRequest) -> Dict[str, Any]:
+        voice = req.voice.strip()
+        if not voice or voice.startswith("-") or len(voice) > 40:
+            raise HTTPException(status_code=422, detail="Invalid voice name.")
         ep_path = _safe_file(_episode_dir(req.kind), req.filename)
         if not ep_path.exists():
             raise HTTPException(status_code=404, detail="Episode not found.")
@@ -430,11 +454,11 @@ def create_app() -> FastAPI:
             _python_exe(),
             str(BASE_DIR / script),
             str(ep_path),
-            "--voice", req.voice,
+            "--voice", voice,
             "--tempo", str(req.tempo),
             "--engine", req.engine,
         ]
-        rec = jobs.start("render", f"Render {req.filename} ({req.voice})", cmd)
+        rec = jobs.start("render", f"Render {req.filename} ({voice})", cmd)
         return rec.to_dict()
 
     @app.post("/api/jobs/publish")
