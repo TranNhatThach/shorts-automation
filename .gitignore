@@ -4,8 +4,12 @@
 output/
 docs/
 assets/kids_ep*/
+frontend/node_modules/
 __pycache__/
 *.pyc
+*.db
+*.db-shm
+*.db-wal
 .env
 .tiktok_tokens.json
 client_secret*.json
