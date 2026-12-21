@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -15,7 +15,7 @@
 
   html {
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   code,
@@ -25,23 +25,14 @@
   }
 }
 
-/* Subtle ambient studio glow at top of viewport */
-.studio-ambient {
-  background-image:
-    radial-gradient(ellipse 65% 360px at 18% 0%, rgba(245, 158, 11, 0.11), transparent 72%),
-    radial-gradient(ellipse 55% 320px at 84% 0%, rgba(16, 185, 129, 0.10), transparent 70%);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.dark .studio-ambient {
-  background-image:
-    radial-gradient(ellipse 65% 400px at 16% 0%, rgba(245, 158, 11, 0.12), transparent 70%),
-    radial-gradient(ellipse 55% 360px at 84% 0%, rgba(16, 185, 129, 0.11), transparent 68%);
-}
-
-/* Sleek slim scrollbars */
+/* Precision hairline scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -49,30 +40,25 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(113, 113, 122, 0.28);
   border-radius: 9999px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(52, 211, 153, 0.22);
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.55);
+  background: rgba(161, 161, 170, 0.48);
 }
 
-/* Subtle entrance animation for modals & view transitions */
-@keyframes fadeSlideUp {
+@keyframes modalIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(4px) scale(0.99);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-.animate-fade-up {
-  animation: fadeSlideUp 0.22s ease-out;
+.animate-modal-in {
+  animation: modalIn 0.14s ease-out;
 }

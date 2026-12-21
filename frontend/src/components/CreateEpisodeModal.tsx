@@ -1,4 +1,4 @@
-import { Cpu, Plus, Sparkles, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const SAFE_SLUG_RE = /^[A-Za-z0-9_-]+$/;
@@ -50,7 +50,7 @@ export function CreateEpisodeModal({ open, defaultChannel, voices, onClose, onCr
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!slugValid) {
-      setError("Mã tập chỉ được chứa chữ cái, số, dấu gạch dưới (_) hoặc gạch ngang (-).");
+      setError("Mã tập chỉ được chứa chữ, số, dấu gạch dưới (_) hoặc gạch ngang (-).");
       return;
     }
     setSubmitting(true);
@@ -76,7 +76,7 @@ export function CreateEpisodeModal({ open, defaultChannel, voices, onClose, onCr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-ep-title"
@@ -85,74 +85,65 @@ export function CreateEpisodeModal({ open, defaultChannel, voices, onClose, onCr
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#101916] border border-slate-200 dark:border-[#1E2F29] shadow-2xl p-6 space-y-5 animate-fade-up"
+        className="w-full max-w-md rounded-lg bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.1] animate-modal-in overflow-hidden"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 id="create-ep-title" className="text-lg font-extrabold tracking-tight">
-              Tạo tập Shorts mới
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Chọn định dạng kênh để khởi tạo sẵn mẫu cảnh, nhãn và giọng đọc phù hợp.
-            </p>
-          </div>
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-200 dark:border-white/[0.08]">
+          <h2 id="create-ep-title" className="text-sm font-semibold tracking-tight">
+            Tạo tập mới
+          </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Đóng hộp thoại tạo tập"
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16231F] cursor-pointer"
+            aria-label="Đóng hộp thoại"
+            className="p-1 rounded-md text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* Channel Template Selector */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              setChannelType("kids");
-              if (voices.includes("Trúc Ly")) setVoice("Trúc Ly");
-            }}
-            className={`text-left rounded-2xl p-3.5 border transition cursor-pointer ${
-              channelType === "kids"
-                ? "border-sky-500 bg-sky-500/10 ring-1 ring-sky-500/40"
-                : "border-slate-200 dark:border-[#1E2F29] bg-slate-50 dark:bg-[#0A1310] hover:border-slate-300 dark:hover:border-slate-600"
-            }`}
-          >
-            <div className="flex items-center gap-2 font-bold text-sm text-sky-600 dark:text-sky-400">
-              <Sparkles className="w-4 h-4 shrink-0" /> Hoạt hình 3D Kids
-            </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Ưu tiên YouTube Shorts thiếu nhi, cảnh minh họa 9:16 + Made for Kids.
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setChannelType("tech");
-              if (voices.includes("Hải Đăng")) setVoice("Hải Đăng");
-            }}
-            className={`text-left rounded-2xl p-3.5 border transition cursor-pointer ${
-              channelType === "tech"
-                ? "border-amber-500 bg-amber-500/10 ring-1 ring-amber-500/40"
-                : "border-slate-200 dark:border-[#1E2F29] bg-slate-50 dark:bg-[#0A1310] hover:border-slate-300 dark:hover:border-slate-600"
-            }`}
-          >
-            <div className="flex items-center gap-2 font-bold text-sm text-amber-600 dark:text-amber-400">
-              <Cpu className="w-4 h-4 shrink-0" /> AI & Game Tech
-            </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Slide lưới công nghệ tối giản, nhịp nhanh, tối ưu cho TikTok & Reels.
-            </p>
-          </button>
-        </div>
-
-        <div className="space-y-3">
+        <div className="p-5 space-y-4">
+          {/* Channel segmented picker */}
           <div>
-            <label htmlFor="create-ep-slug" className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-              Mã tập (slug) <span className="text-rose-500">*</span>
+            <span className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5">
+              Định dạng kênh
+            </span>
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-md bg-zinc-100 dark:bg-[#18181B] border border-zinc-200/80 dark:border-white/[0.06]">
+              <button
+                type="button"
+                aria-pressed={channelType === "kids"}
+                onClick={() => {
+                  setChannelType("kids");
+                  if (voices.includes("Trúc Ly")) setVoice("Trúc Ly");
+                }}
+                className={`py-1.5 px-2 rounded text-xs font-medium transition cursor-pointer ${
+                  channelType === "kids"
+                    ? "bg-white dark:bg-[#27272A] text-zinc-950 dark:text-zinc-100"
+                    : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+                }`}
+              >
+                Hoạt hình (YT)
+              </button>
+              <button
+                type="button"
+                aria-pressed={channelType === "tech"}
+                onClick={() => {
+                  setChannelType("tech");
+                  if (voices.includes("Hải Đăng")) setVoice("Hải Đăng");
+                }}
+                className={`py-1.5 px-2 rounded text-xs font-medium transition cursor-pointer ${
+                  channelType === "tech"
+                    ? "bg-white dark:bg-[#27272A] text-zinc-950 dark:text-zinc-100"
+                    : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+                }`}
+              >
+                AI & Game (TikTok)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="create-ep-slug" className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5">
+              Mã tập (slug)
             </label>
             <input
               id="create-ep-slug"
@@ -163,35 +154,35 @@ export function CreateEpisodeModal({ open, defaultChannel, voices, onClose, onCr
                 setSlug(e.target.value);
                 setError(null);
               }}
-              placeholder={channelType === "kids" ? "vd: kids_ep08_ca_voi" : "vd: w2d1_ai_tools"}
-              className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+              placeholder={channelType === "kids" ? "kids_ep08_ca_voi" : "w2d1_ai_tools"}
+              className="w-full rounded-md bg-zinc-50 dark:bg-[#0A0A0B] border border-zinc-200 dark:border-white/[0.1] px-3 py-2 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500"
             />
           </div>
 
           <div>
-            <label htmlFor="create-ep-title" className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-              Tiêu đề video (tùy chọn)
+            <label htmlFor="create-ep-title" className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5">
+              Tiêu đề
             </label>
             <input
               id="create-ep-title"
               name="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Để trống sẽ tự điền tiêu đề mẫu..."
-              className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+              placeholder="Để trống sẽ tự điền mẫu..."
+              className="w-full rounded-md bg-zinc-50 dark:bg-[#0A0A0B] border border-zinc-200 dark:border-white/[0.1] px-3 py-2 text-[13px] focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500"
             />
           </div>
 
           <div>
-            <label htmlFor="create-ep-voice" className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-              Giọng đọc mặc định (VieNeu-TTS)
+            <label htmlFor="create-ep-voice" className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5">
+              Giọng đọc
             </label>
             <select
               id="create-ep-voice"
               name="voice"
               value={voice}
               onChange={(e) => setVoice(e.target.value)}
-              className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+              className="w-full rounded-md bg-zinc-50 dark:bg-[#0A0A0B] border border-zinc-200 dark:border-white/[0.1] px-3 py-2 text-[13px] focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500"
             >
               {voices.map((v) => (
                 <option key={v} value={v}>
@@ -200,29 +191,28 @@ export function CreateEpisodeModal({ open, defaultChannel, voices, onClose, onCr
               ))}
             </select>
           </div>
+
+          {error && (
+            <div className="rounded-md bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-400 px-3 py-2 text-xs">
+              {error}
+            </div>
+          )}
         </div>
 
-        {error && (
-          <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 px-3.5 py-2 text-xs font-medium">
-            {error}
-          </div>
-        )}
-
-        <div className="flex items-center justify-end gap-2 pt-1">
+        <div className="flex items-center justify-end gap-2 px-5 py-3 border-t border-zinc-200 dark:border-white/[0.08] bg-zinc-50/70 dark:bg-[#0E0E10]">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-[#16231F] text-slate-700 dark:text-slate-200 hover:opacity-90 cursor-pointer"
+            className="px-3 py-1.5 rounded-md text-xs font-medium border border-zinc-200 dark:border-white/[0.1] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.05] cursor-pointer"
           >
             Hủy
           </button>
           <button
             type="submit"
             disabled={submitting || !trimmedSlug}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 disabled:opacity-50 cursor-pointer"
+            className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:opacity-90 disabled:opacity-40 cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
-            {submitting ? "Đang tạo…" : "Tạo & Mở Storyboard"}
+            {submitting ? "Đang tạo…" : "Tạo tập"}
           </button>
         </div>
       </form>

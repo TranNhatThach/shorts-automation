@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Clock, Film, Plus, Save, Send, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Film, Plus, Save, Send, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { EpisodeDetail, SceneDTO } from "../lib/api";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -102,351 +102,221 @@ export function StoryboardEditor({ episode, voices, onSave, onRender, onPublish,
   };
 
   return (
-    <div className="space-y-4 animate-fade-up">
-      {/* Header & Primary Controls */}
-      <div className="rounded-3xl bg-white dark:bg-[#101916] border border-slate-200/80 dark:border-[#1E2F29] p-5 shadow-[0_2px_20px_rgba(0,0,0,0.04)] space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                  episode.channel_type === "kids"
-                    ? "bg-sky-500/15 text-sky-600 dark:text-sky-300"
-                    : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                }`}
-              >
-                {episode.channel_type === "kids" ? "Hoạt hình YouTube" : "AI & Game TikTok"}
-              </span>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">{episode.slug}</span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#16231F] text-slate-600 dark:text-slate-300">
-                <Clock className="w-3 h-3" /> ~{estSeconds}s · {totalWords} từ
-              </span>
+    <div className="flex flex-col xl:flex-row min-h-[calc(100vh-48px)]">
+      {/* Center Pane: Descript-style flat Script & Scene Document */}
+      <div className="flex-1 min-w-0 divide-y divide-zinc-200 dark:divide-white/[0.08]">
+        {/* Compact Action & Metadata Header */}
+        <div className="px-5 py-4 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-zinc-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      episode.channel_type === "kids" ? "bg-sky-400" : "bg-amber-500"
+                    }`}
+                  />
+                  {episode.channel_type === "kids" ? "KIDS" : "TECH"}
+                </span>
+                <span>·</span>
+                <span className="truncate">{episode.slug}</span>
+                <span>·</span>
+                <span className="tabular-nums">{totalWords} từ</span>
+                <span>·</span>
+                <span className="tabular-nums">~{estSeconds}s</span>
+              </div>
+              <input
+                id="sb-title"
+                name="title"
+                aria-label="Tiêu đề video"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full bg-transparent text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-0 border-b border-transparent focus:border-amber-500 pb-0.5"
+              />
             </div>
-            <h2 className="text-lg font-extrabold tracking-tight">Storyboard Studio</h2>
-          </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              disabled={saving}
-              onClick={handleSave}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-[#1A2C26] dark:hover:bg-[#223931] hover:opacity-90 disabled:opacity-50 cursor-pointer"
-            >
-              <Save className="w-4 h-4 shrink-0" />
-              {saving ? "Đang lưu…" : "Lưu kịch bản"}
-            </button>
-            <button
-              type="button"
-              onClick={() => onRender(engine)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 cursor-pointer shadow-xs"
-            >
-              <Film className="w-4 h-4 shrink-0" />
-              Render MP4
-            </button>
-            <button
-              type="button"
-              onClick={() => setConfirmDeleteOpen(true)}
-              aria-label={`Xóa tập ${episode.slug}`}
-              title={`Xóa tập ${episode.slug}`}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 cursor-pointer"
-            >
-              <Trash2 className="w-4 h-4 shrink-0" />
-            </button>
-          </div>
-        </div>
-
-        {/* Metadata fields */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div className="md:col-span-2">
-            <label htmlFor="sb-title" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
-              Tiêu đề video
-            </label>
-            <input
-              id="sb-title"
-              name="title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="sb-voice" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
-              Giọng đọc (VieNeu-TTS)
-            </label>
-            <select
-              id="sb-voice"
-              name="voice"
-              value={voice}
-              onChange={(e) => setVoice(e.target.value)}
-              className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70"
-            >
-              {voices.map((v) => (
-                <option key={v} value={v}>
-                  {v}
-                </option>
-              ))}
-            </select>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                disabled={saving}
+                onClick={handleSave}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-zinc-200 dark:border-white/[0.12] bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-white/[0.06] disabled:opacity-50 cursor-pointer"
+              >
+                <Save className="w-3.5 h-3.5" />
+                {saving ? "Đang lưu…" : "Lưu"}
+              </button>
+              <button
+                type="button"
+                onClick={() => onRender(engine)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:opacity-90 cursor-pointer"
+              >
+                <Film className="w-3.5 h-3.5" />
+                Render MP4
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmDeleteOpen(true)}
+                aria-label={`Xóa tập ${episode.slug}`}
+                title="Xóa tập"
+                className="p-1.5 rounded-md text-zinc-400 hover:text-red-500 hover:bg-red-500/10 cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <div className="flex items-center justify-between mb-1">
-                <label htmlFor="sb-tempo" className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  Tốc độ đọc
-                </label>
-                <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">
-                  {tempo.toFixed(2)}x
-                </span>
-              </div>
+              <label htmlFor="sb-tag" className="block text-[10px] font-medium uppercase tracking-wider text-zinc-500 mb-1">
+                Nhãn kênh trên video
+              </label>
               <input
-                id="sb-tempo"
-                name="tempo"
-                type="range"
-                min="0.75"
-                max="1.35"
-                step="0.01"
-                value={tempo}
-                onChange={(e) => setTempo(parseFloat(e.target.value))}
-                className="w-full accent-amber-400 mt-1.5 cursor-pointer"
+                id="sb-tag"
+                name="channel_tag"
+                value={channelTag}
+                onChange={(e) => setChannelTag(e.target.value)}
+                className="w-full rounded-md bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.08] px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-500"
               />
             </div>
-
             <div>
-              <label htmlFor="sb-engine" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                Engine TTS
+              <label htmlFor="sb-desc" className="block text-[10px] font-medium uppercase tracking-wider text-zinc-500 mb-1">
+                Mô tả ngắn
               </label>
-              <select
-                id="sb-engine"
-                name="engine"
-                value={engine}
-                onChange={(e) => setEngine(e.target.value)}
-                className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70"
-              >
-                <option value="vieneu">VieNeu 48kHz</option>
-                <option value="auto">Auto</option>
-                <option value="gtts">gTTS</option>
-              </select>
+              <input
+                id="sb-desc"
+                name="description"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="w-full rounded-md bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.08] px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-500"
+              />
             </div>
-          </div>
-
-          <div>
-            <label htmlFor="sb-tag" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
-              Nhãn kênh trên video
-            </label>
-            <input
-              id="sb-tag"
-              name="channel_tag"
-              value={channelTag}
-              onChange={(e) => setChannelTag(e.target.value)}
-              className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="sb-desc" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
-              Mô tả ngắn
-            </label>
-            <input
-              id="sb-desc"
-              name="description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70"
-            />
           </div>
         </div>
 
-        {/* Publish Bar */}
-        <div className="pt-3 border-t border-slate-200/80 dark:border-[#1E2F29] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <select
-              id="sb-privacy"
-              name="privacy"
-              aria-label="Chế độ hiển thị YouTube"
-              value={privacy}
-              onChange={(e) => setPrivacy(e.target.value as "public" | "unlisted" | "private")}
-              className="rounded-xl bg-slate-100 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-2.5 py-1.5 text-xs font-medium"
-            >
-              <option value="public">YouTube: Public</option>
-              <option value="unlisted">YouTube: Unlisted</option>
-              <option value="private">YouTube: Private</option>
-            </select>
+        {/* Script / Scene Rows Header */}
+        <div className="px-5 py-2.5 flex items-center justify-between bg-zinc-50/70 dark:bg-white/[0.015]">
+          <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Kịch bản ({scenes.length} cảnh)
+          </span>
+          <button
+            type="button"
+            onClick={addScene}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-white/[0.06] cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" /> Thêm cảnh
+          </button>
+        </div>
 
-            <label htmlFor="sb-kids" className="inline-flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300">
-              <input
-                id="sb-kids"
-                name="made_for_kids"
-                type="checkbox"
-                checked={madeForKids}
-                onChange={(e) => setMadeForKids(e.target.checked)}
-                className="accent-amber-400"
-              />
-              Made for Kids
-            </label>
+        {/* Flat Hairline-Divided Scene Rows */}
+        <div className="divide-y divide-zinc-200 dark:divide-white/[0.06]">
+          {scenes.map((sc, idx) => {
+            const isSelected = idx === activeSceneIdx;
+            const wc = sc.narration.trim() ? sc.narration.trim().split(/\s+/).length : 0;
+            return (
+              <div
+                key={sc.id ?? `${episode.slug}-new-${sc.position}`}
+                onClick={() => setActiveSceneIdx(idx)}
+                onFocusCapture={() => setActiveSceneIdx(idx)}
+                className={`px-5 py-4 transition space-y-2.5 border-l-2 ${
+                  isSelected
+                    ? "border-l-amber-500 bg-zinc-100/60 dark:bg-white/[0.025]"
+                    : "border-l-transparent hover:bg-zinc-50 dark:hover:bg-white/[0.015]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-[11px] font-mono tabular-nums text-zinc-400 w-6 shrink-0">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <input
+                      id={`sc-label-${idx}`}
+                      name={`scene_label_${idx}`}
+                      aria-label={`Nhãn cảnh ${idx + 1}`}
+                      value={sc.label}
+                      onChange={(e) => updateScene(idx, { label: e.target.value })}
+                      placeholder="Nhãn / Sticker"
+                      className="rounded-md bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.08] px-2 py-1 text-xs font-medium w-40 sm:w-52 focus:outline-none focus:border-amber-500"
+                    />
+                    <span className="hidden sm:inline text-[11px] font-mono tabular-nums text-zinc-500">
+                      {wc} từ · ~{Math.max(2, Math.round(wc / 2.6))}s
+                    </span>
+                  </div>
 
-            <label htmlFor="sb-dryrun" className="inline-flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300">
-              <input
-                id="sb-dryrun"
-                name="dry_run"
-                type="checkbox"
-                checked={dryRun}
-                onChange={(e) => setDryRun(e.target.checked)}
-                className="accent-amber-400"
-              />
-              Chạy thử (dry-run)
-            </label>
-          </div>
+                  <div className="flex items-center gap-0.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      onClick={() => moveScene(idx, -1)}
+                      disabled={idx === 0}
+                      aria-label={`Đưa cảnh ${idx + 1} lên trên`}
+                      title="Lên"
+                      className="p-1 rounded text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/70 dark:hover:bg-white/[0.06] disabled:opacity-25 cursor-pointer"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveScene(idx, 1)}
+                      disabled={idx === scenes.length - 1}
+                      aria-label={`Đưa cảnh ${idx + 1} xuống dưới`}
+                      title="Xuống"
+                      className="p-1 rounded text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/70 dark:hover:bg-white/[0.06] disabled:opacity-25 cursor-pointer"
+                    >
+                      <ArrowDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeScene(idx)}
+                      disabled={scenes.length <= 1}
+                      aria-label={`Xóa cảnh ${idx + 1}`}
+                      title="Xóa cảnh"
+                      className="p-1 rounded text-zinc-400 hover:text-red-500 hover:bg-red-500/10 disabled:opacity-25 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => onPublish("youtube", { privacy, madeForKids, dryRun })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-500 cursor-pointer"
-            >
-              <Send className="w-3.5 h-3.5 shrink-0" /> Đăng YouTube Shorts
-            </button>
-            <button
-              type="button"
-              onClick={() => onPublish("tiktok", { privacy, madeForKids, dryRun })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white hover:bg-sky-500 cursor-pointer"
-            >
-              <Send className="w-3.5 h-3.5 shrink-0" /> Đẩy Nháp TikTok
-            </button>
-          </div>
+                {episode.channel_type === "kids" ? (
+                  <input
+                    id={`sc-img-${idx}`}
+                    name={`scene_image_${idx}`}
+                    aria-label={`Đường dẫn ảnh cảnh ${idx + 1}`}
+                    value={sc.image_path}
+                    onChange={(e) => updateScene(idx, { image_path: e.target.value })}
+                    placeholder="assets/kids_epXX/scene_01.png"
+                    className="w-full rounded-md bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.08] px-2.5 py-1.5 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 focus:outline-none focus:border-amber-500"
+                  />
+                ) : (
+                  <input
+                    id={`sc-head-${idx}`}
+                    name={`scene_headline_${idx}`}
+                    aria-label={`Tiêu đề slide cảnh ${idx + 1}`}
+                    value={sc.headline}
+                    onChange={(e) => updateScene(idx, { headline: e.target.value })}
+                    placeholder="Tiêu đề chính trên slide"
+                    className="w-full rounded-md bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.08] px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-amber-500"
+                  />
+                )}
+
+                <textarea
+                  id={`sc-nar-${idx}`}
+                  name={`scene_narration_${idx}`}
+                  aria-label={`Lời thoại cảnh ${idx + 1}`}
+                  rows={2}
+                  value={sc.narration}
+                  onChange={(e) => updateScene(idx, { narration: e.target.value })}
+                  placeholder="Lời thoại đọc TTS..."
+                  className="w-full rounded-md bg-white dark:bg-[#0E0E10] border border-zinc-200 dark:border-white/[0.08] px-3 py-2 text-[13px] leading-relaxed focus:outline-none focus:border-amber-500"
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Split Scene Timeline + Live 9:16 Phone Preview */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div className="xl:col-span-8 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Timeline cảnh ({scenes.length})
-            </h3>
-            <button
-              type="button"
-              onClick={addScene}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25 cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5 shrink-0" /> Thêm cảnh
-            </button>
-          </div>
-
-          <div className="space-y-3">
-            {scenes.map((sc, idx) => {
-              const isSelected = idx === activeSceneIdx;
-              const wc = sc.narration.trim() ? sc.narration.trim().split(/\s+/).length : 0;
-              return (
-                <div
-                  key={sc.id ?? `${episode.slug}-new-${sc.position}`}
-                  onClick={() => setActiveSceneIdx(idx)}
-                  onFocusCapture={() => setActiveSceneIdx(idx)}
-                  className={`rounded-2xl bg-white dark:bg-[#101916] border p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-2.5 transition cursor-pointer ${
-                    isSelected
-                      ? "border-amber-400 ring-1 ring-amber-400/40"
-                      : "border-slate-200/80 dark:border-[#1E2F29] hover:border-slate-300 dark:hover:border-emerald-700"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className={`w-7 h-7 rounded-lg font-bold text-xs grid place-items-center shrink-0 ${
-                          isSelected
-                            ? "bg-amber-400 text-slate-950"
-                            : "bg-slate-100 dark:bg-[#16231F] text-slate-600 dark:text-slate-300"
-                        }`}
-                      >
-                        {idx + 1}
-                      </span>
-                      <input
-                        id={`sc-label-${idx}`}
-                        name={`scene_label_${idx}`}
-                        aria-label={`Nhãn cảnh ${idx + 1}`}
-                        value={sc.label}
-                        onChange={(e) => updateScene(idx, { label: e.target.value })}
-                        placeholder="Nhãn / Sticker cảnh"
-                        className="rounded-lg bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-2.5 py-1 text-xs font-semibold w-40 sm:w-56"
-                      />
-                      <span className="hidden sm:inline text-[11px] font-mono text-slate-400 shrink-0">
-                        {wc} từ · ~{Math.max(2, Math.round(wc / 2.6))}s
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
-                      <button
-                        type="button"
-                        onClick={() => moveScene(idx, -1)}
-                        disabled={idx === 0}
-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16231F] disabled:opacity-30 cursor-pointer"
-                        aria-label={`Đưa cảnh ${idx + 1} lên trên`}
-                        title="Lên trên"
-                      >
-                        <ArrowUp className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => moveScene(idx, 1)}
-                        disabled={idx === scenes.length - 1}
-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16231F] disabled:opacity-30 cursor-pointer"
-                        aria-label={`Đưa cảnh ${idx + 1} xuống dưới`}
-                        title="Xuống dưới"
-                      >
-                        <ArrowDown className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => removeScene(idx)}
-                        disabled={scenes.length <= 1}
-                        className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 disabled:opacity-30 cursor-pointer"
-                        aria-label={`Xóa cảnh ${idx + 1}`}
-                        title="Xóa cảnh"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {episode.channel_type === "kids" ? (
-                    <input
-                      id={`sc-img-${idx}`}
-                      name={`scene_image_${idx}`}
-                      aria-label={`Đường dẫn ảnh cảnh ${idx + 1}`}
-                      value={sc.image_path}
-                      onChange={(e) => updateScene(idx, { image_path: e.target.value })}
-                      placeholder="assets/kids_epXX/scene_01.png"
-                      className="w-full rounded-lg bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-2.5 py-1.5 text-xs font-mono"
-                    />
-                  ) : (
-                    <input
-                      id={`sc-head-${idx}`}
-                      name={`scene_headline_${idx}`}
-                      aria-label={`Tiêu đề slide cảnh ${idx + 1}`}
-                      value={sc.headline}
-                      onChange={(e) => updateScene(idx, { headline: e.target.value })}
-                      placeholder="Tiêu đề chính của slide"
-                      className="w-full rounded-lg bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-2.5 py-1.5 text-xs font-semibold"
-                    />
-                  )}
-
-                  <textarea
-                    id={`sc-nar-${idx}`}
-                    name={`scene_narration_${idx}`}
-                    aria-label={`Lời thoại cảnh ${idx + 1}`}
-                    rows={2}
-                    value={sc.narration}
-                    onChange={(e) => updateScene(idx, { narration: e.target.value })}
-                    placeholder="Lời thoại đọc TTS..."
-                    className="w-full rounded-xl bg-slate-50 dark:bg-[#0A1310] border border-slate-200 dark:border-[#1E2F29] px-3 py-2 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/60"
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Sticky Live 9:16 Phone Preview */}
-        <div className="xl:col-span-4 xl:sticky xl:top-24">
+      {/* Contextual Right Inspector: Monitor 9:16 + Voice + Publish */}
+      <aside className="w-full xl:w-[320px] shrink-0 border-t xl:border-t-0 xl:border-l border-zinc-200 dark:border-white/[0.08] bg-zinc-50/50 dark:bg-[#0E0E10] divide-y divide-zinc-200 dark:divide-white/[0.08]">
+        <div className="p-4">
           <PhonePreview
             slug={episode.slug}
             channelType={episode.channel_type}
@@ -457,14 +327,140 @@ export function StoryboardEditor({ episode, voices, onSave, onRender, onPublish,
             hasRenderedVideo={Boolean(episode.output_mp4)}
           />
         </div>
-      </div>
+
+        {/* Voice & Audio Controls */}
+        <div className="p-4 space-y-3">
+          <span className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Giọng đọc & TTS
+          </span>
+          <div>
+            <label htmlFor="sb-voice" className="block text-[11px] text-zinc-500 mb-1">
+              Voice preset
+            </label>
+            <select
+              id="sb-voice"
+              name="voice"
+              value={voice}
+              onChange={(e) => setVoice(e.target.value)}
+              className="w-full rounded-md bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.1] px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-500"
+            >
+              {voices.map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label htmlFor="sb-tempo" className="text-[11px] text-zinc-500">
+                Tốc độ đọc
+              </label>
+              <span className="text-[11px] font-mono tabular-nums text-zinc-900 dark:text-zinc-200">
+                {tempo.toFixed(2)}x
+              </span>
+            </div>
+            <input
+              id="sb-tempo"
+              name="tempo"
+              type="range"
+              min="0.75"
+              max="1.35"
+              step="0.01"
+              value={tempo}
+              onChange={(e) => setTempo(parseFloat(e.target.value))}
+              className="w-full accent-amber-500 cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="sb-engine" className="block text-[11px] text-zinc-500 mb-1">
+              Engine
+            </label>
+            <select
+              id="sb-engine"
+              name="engine"
+              value={engine}
+              onChange={(e) => setEngine(e.target.value)}
+              className="w-full rounded-md bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.1] px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-500"
+            >
+              <option value="vieneu">VieNeu-TTS (offline 48kHz)</option>
+              <option value="auto">Auto</option>
+              <option value="gtts">gTTS</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Publish Controls */}
+        <div className="p-4 space-y-3">
+          <span className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Xuất bản
+          </span>
+
+          <select
+            id="sb-privacy"
+            name="privacy"
+            aria-label="Chế độ hiển thị YouTube"
+            value={privacy}
+            onChange={(e) => setPrivacy(e.target.value as "public" | "unlisted" | "private")}
+            className="w-full rounded-md bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/[0.1] px-2.5 py-1.5 text-xs"
+          >
+            <option value="public">YouTube: Public</option>
+            <option value="unlisted">YouTube: Unlisted</option>
+            <option value="private">YouTube: Private</option>
+          </select>
+
+          <div className="flex flex-col gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
+            <label htmlFor="sb-kids" className="inline-flex items-center gap-2 cursor-pointer">
+              <input
+                id="sb-kids"
+                name="made_for_kids"
+                type="checkbox"
+                checked={madeForKids}
+                onChange={(e) => setMadeForKids(e.target.checked)}
+                className="accent-amber-500"
+              />
+              Made for Kids
+            </label>
+            <label htmlFor="sb-dryrun" className="inline-flex items-center gap-2 cursor-pointer">
+              <input
+                id="sb-dryrun"
+                name="dry_run"
+                type="checkbox"
+                checked={dryRun}
+                onChange={(e) => setDryRun(e.target.checked)}
+                className="accent-amber-500"
+              />
+              Chạy thử (dry-run)
+            </label>
+          </div>
+
+          <div className="space-y-1.5 pt-1">
+            <button
+              type="button"
+              onClick={() => onPublish("youtube", { privacy, madeForKids, dryRun })}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border border-zinc-200 dark:border-white/[0.12] bg-white dark:bg-[#18181B] hover:border-amber-500/60 transition cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5" /> Đăng YouTube Shorts
+            </button>
+            <button
+              type="button"
+              onClick={() => onPublish("tiktok", { privacy, madeForKids, dryRun })}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border border-zinc-200 dark:border-white/[0.12] bg-white dark:bg-[#18181B] hover:border-amber-500/60 transition cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5" /> Đẩy Nháp TikTok
+            </button>
+          </div>
+        </div>
+      </aside>
 
       <ConfirmDialog
         open={confirmDeleteOpen}
         danger
         title={`Xóa tập "${episode.slug}"?`}
-        description="Hành động này sẽ xóa toàn bộ cảnh, lịch sử job và bản ghi xuất bản của tập khỏi SQLite."
-        confirmLabel="Xóa hoàn toàn"
+        description="Toàn bộ cảnh, lịch sử job và bản ghi xuất bản của tập sẽ bị xóa khỏi SQLite."
+        confirmLabel="Xóa tập"
         onCancel={() => setConfirmDeleteOpen(false)}
         onConfirm={async () => {
           setConfirmDeleteOpen(false);
