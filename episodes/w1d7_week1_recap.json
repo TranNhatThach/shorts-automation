@@ -1,0 +1,74 @@
+{
+  "id": "w1d7_week1_recap",
+  "title": "7 ngày thử nghiệm làm kênh AI & Game tự động bằng Python #buildinpublic #ai #python",
+  "channel_tag": "AI & GAME LAB",
+  "scenes": [
+    {
+      "type": "intro",
+      "kicker": "NGÀY 7 • TỔNG KẾT TUẦN 1",
+      "headline": "1 TUẦN TỰ ĐỘNG HÓA KÊNH BẰNG PYTHON",
+      "items": [
+        "1 kịch bản JSON → 1 video dọc 1080×1920",
+        "Giọng VieNeu-TTS 48kHz chạy offline",
+        "Đẩy thẳng bản nháp sang TikTok qua API"
+      ],
+      "narration": "Vậy là xong tuần đầu tiên thử nghiệm xây kênh AI và Game bằng code Python mà không cần mở phần mềm edit thủ công."
+    },
+    {
+      "type": "item",
+      "number": 1,
+      "title": "Thời gian làm thật",
+      "subtitle": "Gọn nhẹ cho sinh viên năm 3 bận học",
+      "card_header": "HIỆU SUẤT THỰC TẾ",
+      "card_title": "Chỉ mất ~1.5 phút máy tự render mỗi tập",
+      "bullets": [
+        "Không phải quay mặt, không phải căn phụ đề từng dòng.",
+        "Chuẩn bị trước 7 file JSON một buổi là đủ cả tuần.",
+        "Vẫn giữ bước tự duyệt kịch bản để nội dung chất lượng."
+      ],
+      "badge": "~1.5 PHÚT",
+      "tags": ["Faceless", "Tiết kiệm giờ"],
+      "narration": "Mỗi tập máy chỉ mất khoảng một phút rưỡi để tự tạo giọng đọc, ghép phụ đề vàng và xuất MP4, cực hợp với lịch học bận rộn."
+    },
+    {
+      "type": "item",
+      "number": 2,
+      "title": "Bài học quan trọng",
+      "subtitle": "Tự động kỹ thuật, không tự động ẩu nội dung",
+      "card_header": "ĐIỀU RÚT RA SAU 7 TẬP",
+      "card_title": "Kịch bản thật & đúng trend vẫn là yếu tố số 1",
+      "bullets": [
+        "Code chỉ giúp làm đều đặn và giữ hình ảnh nhất quán.",
+        "Nội dung chép lại chung chung rất khó giữ người xem.",
+        "Luôn kiểm tra repo và số liệu thật trước khi đăng."
+      ],
+      "badge": "QUALITY 1ST",
+      "tags": ["Anti-Spam", "Fact Check"],
+      "narration": "Bài học lớn nhất là code chỉ giúp làm đều đặn. Muốn người xem ở lại thì chủ đề phải thật, cập nhật mới và được kiểm chứng kỹ."
+    },
+    {
+      "type": "item",
+      "number": 3,
+      "title": "Chốt hướng Tuần 2",
+      "subtitle": "Lấy số liệu view thật để tối ưu tiếp",
+      "card_header": "BƯỚC TIẾP THEO",
+      "card_title": "Nâng cấp dựa trên đúng chủ đề bạn quan tâm",
+      "bullets": [
+        "Thêm ảnh chụp thực tế của repo GitHub vào từng thẻ.",
+        "Tối ưu câu hook 3 giây đầu theo tỉ lệ giữ chân.",
+        "Tập trung sâu hơn vào ngách có tương tác cao nhất."
+      ],
+      "badge": "TUẦN 2",
+      "tags": ["Data Driven", "Upgrade"],
+      "narration": "Sang tuần hai mình sẽ dựa vào lượt xem thực tế để tập trung đúng chủ đề hot nhất, đồng thời thêm ảnh chụp repo thật vào slide."
+    },
+    {
+      "type": "outro",
+      "headline": "TUẦN 2 BẠN MUỐN XEM GÌ?",
+      "summary": "Chọn 1 trong 3: (1) Tool GitHub AI thực chiến, (2) AI trong Game & NPC, hoặc (3) Hướng dẫn build pipeline này từ đầu.",
+      "cta": "Gõ 1, 2 hoặc 3 bên dưới!",
+      "note": "Cảm ơn bạn đã đồng hành tuần 1!",
+      "narration": "Tuần sau bạn muốn mình đi sâu vào chủ đề nào? Gõ số một cho tool GitHub, số hai cho AI trong game, hoặc số ba nếu muốn xem cách tự code pipeline này nhé!"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "kids_ep04_tac_ke_doi_mau",
+  "title": "Vì sao tắc kè hoa đổi màu siêu nhanh? #hoathinh #khampha #dongvat",
+  "description": "Tắc kè hoa đổi màu không chỉ để trốn kẻ thù đâu — cùng khám phá bí mật thú vị nhé!\n\n#Shorts #hoathinh #khampha #dongvat #tackehoa #visao",
+  "tags": ["hoathinh", "khampha", "dongvat", "tackehoa", "visao", "Shorts"],
+  "category_id": "27",
+  "channel_tag": "KHÁM PHÁ NHÍ",
+  "scenes": [
+    {
+      "label": "TẮC KÈ ĐỔI MÀU ĐỂ TRỐN?",
+      "image": "assets/kids_ep04/scene_01.png",
+      "narration": "Nhiều người tưởng tắc kè hoa đổi màu chỉ để trốn kẻ thù. Thực ra còn một lý do bất ngờ và đáng yêu hơn nhiều!"
+    },
+    {
+      "label": "BÍ MẬT #1: ĐỌC CẢM XÚC",
+      "image": "assets/kids_ep04/scene_02.png",
+      "narration": "Tắc kè hoa dùng màu sắc để nói chuyện! Khi vui vẻ, gặp bạn hay tức giận, màu da của chúng sẽ lập tức chuyển sang tông khác."
+    },
+    {
+      "label": "BÍ MẬT #2: ĐIỀU CHỈNH NHIỆT",
+      "image": "assets/kids_ep04/scene_03.png",
+      "narration": "Trời lạnh chúng chuyển sang màu sẫm để hút nắng ấm hơn, còn trời nắng gắt thì đổi màu nhạt cho thật mát mẻ."
+    },
+    {
+      "label": "BỘ ĐỒ TỰ ĐỔI MÀU!",
+      "image": "assets/kids_ep04/scene_04.png",
+      "narration": "Dưới da tắc kè có hàng triệu tinh thể siêu nhỏ tự xếp lại để phản xạ ánh sáng. Nếu có chiếc áo đổi màu theo tâm trạng, bạn chọn màu nào?"
+    }
+  ]
+}

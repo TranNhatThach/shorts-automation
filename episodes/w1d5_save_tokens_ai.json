@@ -1,0 +1,74 @@
+{
+  "id": "w1d5_save_tokens_ai",
+  "title": "Dùng AI code hay hết token? 3 repo cứu ví sinh viên #ai #laptrinh #github",
+  "channel_tag": "AI & GAME LAB",
+  "scenes": [
+    {
+      "type": "intro",
+      "kicker": "NGÀY 5 • TỐI ƯU AI AGENT",
+      "headline": "ĐỐT TOKEN NHƯ NƯỚC KHI VIBE-CODE?",
+      "items": [
+        "Ponytail — cắt bớt rác trong context",
+        "ECC — khung quản lý ngữ cảnh & an toàn",
+        "DeepSeek Harness — tối ưu hiệu năng agent"
+      ],
+      "narration": "Làm đồ án bằng AI mà cứ mở chat mới vài câu đã báo hết token? Đây là ba repo tập trung giảm phình context cực đáng chú ý."
+    },
+    {
+      "type": "item",
+      "number": 1,
+      "title": "Ponytail",
+      "subtitle": "github.com/DietrichGebert/ponytail",
+      "card_header": "CHỐNG PHÌNH CONTEXT",
+      "card_title": "Lọc bớt thông tin thừa cho agent dòng lệnh",
+      "bullets": [
+        "Gọn nhẹ, gắn thẳng vào workflow terminal coding.",
+        "Tránh nhét cả log dài vô ích vào mọi lượt hỏi.",
+        "Giữ agent tập trung đúng đoạn code đang sửa."
+      ],
+      "badge": "ANTI-BLOAT",
+      "tags": ["Tiết kiệm token", "CLI Agent"],
+      "narration": "Thứ nhất là Ponytail, plugin giúp cắt bớt dữ liệu thừa nhét vào cửa sổ ngữ cảnh, giúp agent chạy gọn và đỡ tốn token hơn hẳn."
+    },
+    {
+      "type": "item",
+      "number": 2,
+      "title": "ECC Harness",
+      "subtitle": "github.com/affaan-m/ECC",
+      "card_header": "HÀNG RÀO & KỶ LUẬT CONTEXT",
+      "card_title": "Chặn lệnh nguy hiểm và giữ ngữ cảnh sạch",
+      "bullets": [
+        "Hoạt động theo dạng plugin dễ bật tắt theo dự án.",
+        "Ngăn agent vô tình xóa nhầm file hoặc chạy lệnh bừa.",
+        "Quản lý bộ nhớ qua nhiều bước chỉnh sửa dài."
+      ],
+      "badge": "GUARDRAILS",
+      "tags": ["An toàn", "Context Mgmt"],
+      "narration": "Thứ hai là ECC, bộ khung plugin giúp quản lý bộ nhớ gọn gàng và thêm hàng rào chặn agent chạy lệnh nguy hiểm ngoài ý muốn."
+    },
+    {
+      "type": "item",
+      "number": 3,
+      "title": "DeepSeek Harness",
+      "subtitle": "github.com/deepseek-ai/deepseek-harness",
+      "card_header": "TỐI ƯU HIỆU NĂNG AGENT",
+      "card_title": "Cách các đội lớn giảm chi phí chạy vòng lặp AI",
+      "bullets": [
+        "Tập trung kỷ luật dữ liệu đưa vào từng bước suy luận.",
+        "Giúp model tầm trung vẫn làm tốt tác vụ phức tạp.",
+        "Tài liệu rất đáng đọc nếu bạn đang học AI engineering."
+      ],
+      "badge": "LOW COST",
+      "tags": ["DeepSeek", "Architecture"],
+      "narration": "Cuối cùng là DeepSeek Harness — cách tối ưu vòng lặp và chi phí ngữ cảnh để model vừa tầm vẫn xử lý tốt bài toán khó."
+    },
+    {
+      "type": "outro",
+      "headline": "ÍT TOKEN HƠN, CODE CHUẨN HƠN",
+      "summary": "Thói quen tốt nhất: chia nhỏ việc, chỉ đưa đúng file cần sửa và mở phiên mới khi đổi task.",
+      "cta": "Lưu mẹo này cho đồ án!",
+      "note": "Ngày 6: Game dành riêng cho AI Agent chơi!",
+      "narration": "Nhớ nhé: đưa đúng file cần sửa luôn rẻ và chuẩn hơn ném cả project vào prompt. Hẹn bạn ngày sáu về game chỉ dành cho AI!"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "w1d4_vibecode_gamedev",
+  "title": "Không giỏi code game vẫn vibe-code ra game chơi được? #gamedev #ai #vibecoding",
+  "channel_tag": "AI & GAME LAB",
+  "scenes": [
+    {
+      "type": "intro",
+      "kicker": "NGÀY 4 • AI × GAME DEV",
+      "headline": "AI TỰ LÀM GAME TỪ MỘT CÂU MÔ TẢ?",
+      "items": [
+        "SummerEngine — engine sinh ra cho AI agent",
+        "awesome-gamedev-agent-skills — bộ não AI",
+        "awesome-ai-built-games — loạt game thật"
+      ],
+      "narration": "Trước đây làm một bản game thử nghiệm mất cả tuần. Giờ nhiều dev indie đang dùng AI agent để dựng nguyên mẫu chơi được chỉ trong một buổi."
+    },
+    {
+      "type": "item",
+      "number": 1,
+      "title": "SummerEngine",
+      "subtitle": "github.com/SummerEngine/summer",
+      "card_header": "GAME ENGINE CHO AI AGENT",
+      "card_title": "Có sẵn MCP server & CLI để AI tự build game",
+      "bullets": [
+        "Agent có thể tạo cảnh, chạy test và sửa lỗi lặp lại.",
+        "Thiết kế ngay từ đầu cho workflow tự động bằng LLM.",
+        "Rút ngắn mạnh thời gian làm prototype indie."
+      ],
+      "badge": "MCP ENGINE",
+      "tags": ["Game Dev", "AI Native"],
+      "narration": "Đầu tiên là SummerEngine, game engine xây sẵn cho AI agent với MCP server và CLI để agent tự dựng, chạy thử rồi sửa lỗi."
+    },
+    {
+      "type": "item",
+      "number": 2,
+      "title": "GameDev Skills",
+      "subtitle": "awesome-gamedev-agent-skills",
+      "card_header": "KIẾN THỨC XUYÊN ENGINE",
+      "card_title": "Dạy AI viết đúng FSM, Behavior Tree & tìm đường A*",
+      "bullets": [
+        "Hỗ trợ Godot, Unity, Unreal, Phaser, Three.js, Roblox.",
+        "Gói sẵn mẫu AI kẻ địch, va chạm và kiến trúc game.",
+        "Giảm cảnh AI viết code chắp vá chạy sai vật lý."
+      ],
+      "badge": "6+ ENGINE",
+      "tags": ["Unity & Godot", "AI Bot"],
+      "narration": "Thứ hai là bộ awesome gamedev agent skills, cung cấp sẵn quy trình chuẩn cho Godot, Unity, Unreal và cả các thuật toán AI tìm đường A sao."
+    },
+    {
+      "type": "item",
+      "number": 3,
+      "title": "AI-Built Games",
+      "subtitle": "awesome-ai-built-games",
+      "card_header": "BỘ SƯU TẬP GAME VIBE-CODE",
+      "card_title": "Xem tận mắt game do prompt tạo ra hoạt động ra sao",
+      "bullets": [
+        "Tổng hợp các game web và indie dựng hoàn toàn với AI.",
+        "Nguồn tham khảo hay để học cấu trúc WebGL và Phaser.",
+        "Chứng minh ý tưởng hay quan trọng hơn gõ code nhanh."
+      ],
+      "badge": "SHOWCASE",
+      "tags": ["Vibe Coding", "Indie Dev"],
+      "narration": "Cuối cùng là kho awesome AI built games, nơi tổng hợp hàng loạt tựa game indie nhỏ được tạo ra bằng cách trò chuyện lặp lại với AI."
+    },
+    {
+      "type": "outro",
+      "headline": "AI GIÚP TỐC ĐỘ, BẠN GIỮ Ý TƯỞNG",
+      "summary": "Game cuốn hay không vẫn nằm ở luật chơi và cảm giác bấm — AI chỉ giúp bạn thử ý tưởng nhanh gấp 5 lần.",
+      "cta": "Lưu lại làm project cuối kỳ!",
+      "note": "Ngày 5: 3 mẹo giảm ngốn token khi dùng AI code",
+      "narration": "AI giúp bạn dựng nguyên mẫu cực nhanh, nhưng luật chơi có cuốn hay không vẫn do bạn quyết. Hẹn ngày năm với mẹo tiết kiệm token nhé!"
+    }
+  ]
+}
