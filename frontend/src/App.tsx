@@ -124,50 +124,54 @@ export function App() {
             </button>
             <button
               type="button"
+              aria-label="Làm mới dữ liệu"
+              title="Làm mới dữ liệu"
               onClick={() => refreshAll().then(() => showToast("Đã làm mới dữ liệu"))}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium bg-white/80 dark:bg-[#113129] border border-slate-200/80 dark:border-emerald-800/70 hover:bg-slate-100 dark:hover:bg-[#174137] cursor-pointer"
             >
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className="w-4 h-4 shrink-0" />
             </button>
             <ThemeToggle />
           </div>
         </header>
 
         {/* Primary View Switcher */}
-        <nav className="flex items-center gap-2 overflow-x-auto pb-1">
+        <nav className="flex flex-wrap sm:flex-nowrap items-center gap-2 overflow-x-auto pb-1">
           <button
             type="button"
             onClick={() => setView("episodes")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap cursor-pointer ${
               view === "episodes"
                 ? "bg-slate-900 text-white dark:bg-amber-400 dark:text-slate-950"
                 : "bg-white/70 dark:bg-[#0e2a23] border border-slate-200/80 dark:border-emerald-900/70"
             }`}
           >
-            <Layers className="w-4 h-4" /> Kịch bản ({episodes.length})
+            <Layers className="w-4 h-4 shrink-0" /> Kịch bản ({episodes.length})
           </button>
           <button
             type="button"
             disabled={!selected}
             onClick={() => setView("editor")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap disabled:opacity-40 cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap disabled:opacity-40 cursor-pointer ${
               view === "editor"
                 ? "bg-slate-900 text-white dark:bg-amber-400 dark:text-slate-950"
                 : "bg-white/70 dark:bg-[#0e2a23] border border-slate-200/80 dark:border-emerald-900/70"
             }`}
           >
-            Storyboard {selected ? `· ${selected.slug}` : ""}
+            <span className="max-w-[180px] truncate">
+              Storyboard {selected ? `· ${selected.slug}` : ""}
+            </span>
           </button>
           <button
             type="button"
             onClick={() => setView("gallery")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap cursor-pointer ${
               view === "gallery"
                 ? "bg-slate-900 text-white dark:bg-amber-400 dark:text-slate-950"
                 : "bg-white/70 dark:bg-[#0e2a23] border border-slate-200/80 dark:border-emerald-900/70"
             }`}
           >
-            <Film className="w-4 h-4" /> Thư viện MP4 ({outputs.length})
+            <Film className="w-4 h-4 shrink-0" /> Thư viện MP4 ({outputs.length})
           </button>
         </nav>
 
@@ -289,33 +293,49 @@ export function App() {
                 episode={selected}
                 voices={status?.voices || ["Hải Đăng", "Trúc Ly"]}
                 onSave={async (payload) => {
-                  const updated = await api.updateEpisode(selected.slug, payload);
-                  setSelected(updated);
-                  showToast(`Đã lưu kịch bản ${updated.slug}`);
-                  await refreshAll();
+                  try {
+                    const updated = await api.updateEpisode(selected.slug, payload);
+                    setSelected(updated);
+                    showToast(`Đã lưu kịch bản ${updated.slug}`);
+                    await refreshAll();
+                  } catch (err) {
+                    showToast(err instanceof Error ? err.message : "Lưu kịch bản thất bại");
+                  }
                 }}
                 onRender={async (engine) => {
-                  const job = await api.renderEpisode(selected.slug, engine);
-                  showToast(`Đã đưa vào hàng đợi render (#${job.id})`);
-                  await refreshAll();
+                  try {
+                    const job = await api.renderEpisode(selected.slug, engine);
+                    showToast(`Đã đưa vào hàng đợi render (#${job.id})`);
+                    await refreshAll();
+                  } catch (err) {
+                    showToast(err instanceof Error ? err.message : "Không thể bắt đầu render");
+                  }
                 }}
                 onPublish={async (platform, opts) => {
-                  const job = await api.publishEpisode(selected.slug, {
-                    platform,
-                    privacy: opts.privacy,
-                    made_for_kids: opts.madeForKids,
-                    dry_run: opts.dryRun,
-                  });
-                  showToast(`Đang đẩy lên ${platform} (#${job.id})`);
-                  await refreshAll();
+                  try {
+                    const job = await api.publishEpisode(selected.slug, {
+                      platform,
+                      privacy: opts.privacy,
+                      made_for_kids: opts.madeForKids,
+                      dry_run: opts.dryRun,
+                    });
+                    showToast(`Đang đẩy lên ${platform} (#${job.id})`);
+                    await refreshAll();
+                  } catch (err) {
+                    showToast(err instanceof Error ? err.message : "Không thể đẩy video");
+                  }
                 }}
                 onDelete={async () => {
                   if (!confirm(`Xóa hoàn toàn tập ${selected.slug} khỏi cơ sở dữ liệu?`)) return;
-                  await api.deleteEpisode(selected.slug);
-                  setSelected(null);
-                  setView("episodes");
-                  showToast(`Đã xóa ${selected.slug}`);
-                  await refreshAll();
+                  try {
+                    await api.deleteEpisode(selected.slug);
+                    setSelected(null);
+                    setView("episodes");
+                    showToast(`Đã xóa ${selected.slug}`);
+                    await refreshAll();
+                  } catch (err) {
+                    showToast(err instanceof Error ? err.message : "Không thể xóa tập");
+                  }
                 }}
               />
             )}
@@ -325,9 +345,13 @@ export function App() {
                 outputs={outputs}
                 onDelete={async (filename) => {
                   if (!confirm(`Xóa file ${filename} khỏi thư mục output/?`)) return;
-                  await api.deleteOutput(filename);
-                  showToast(`Đã xóa ${filename}`);
-                  await refreshAll();
+                  try {
+                    await api.deleteOutput(filename);
+                    showToast(`Đã xóa ${filename}`);
+                    await refreshAll();
+                  } catch (err) {
+                    showToast(err instanceof Error ? err.message : "Không thể xóa file output");
+                  }
                 }}
               />
             )}
@@ -339,9 +363,13 @@ export function App() {
               jobs={jobs}
               onCleanup={async (delPublished) => {
                 if (delPublished && !confirm("Xóa các file MP4 đã đăng để giải phóng dung lượng?")) return;
-                const res = await api.cleanup(delPublished);
-                showToast(`Đã dọn ${res.count} file/thư mục`);
-                await refreshAll();
+                try {
+                  const res = await api.cleanup(delPublished);
+                  showToast(`Đã dọn ${res.count} file/thư mục`);
+                  await refreshAll();
+                } catch (err) {
+                  showToast(err instanceof Error ? err.message : "Dọn dẹp thất bại");
+                }
               }}
             />
           </div>

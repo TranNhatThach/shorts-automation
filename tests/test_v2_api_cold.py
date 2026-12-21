@@ -39,9 +39,9 @@ def _sample_episode(slug: str = "cold_ep_01", channel_type: str = "tech") -> dic
         "description": "Mô tả test",
         "tags_json": ["AI", "Shorts"],
         "scenes": [
-            {"scene_type": "intro", "heading": "Hook", "narration": "Bạn có biết điều này không?"},
-            {"scene_type": "item", "heading": "Fact 1", "narration": "Đây là nội dung chính."},
-            {"scene_type": "outro", "heading": "CTA", "narration": "Follow ngay nhé!"},
+            {"scene_type": "intro", "headline": "Hook", "narration": "Bạn có biết điều này không?"},
+            {"scene_type": "item", "headline": "Fact 1", "narration": "Đây là nội dung chính."},
+            {"scene_type": "outro", "headline": "CTA", "narration": "Follow ngay nhé!"},
         ],
     }
 

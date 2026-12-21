@@ -26,7 +26,7 @@ export function StoryboardEditor({ episode, voices, onSave, onRender, onPublish,
   const [tempo, setTempo] = useState(episode.tempo);
   const [engine, setEngine] = useState("vieneu");
   const [privacy, setPrivacy] = useState<"public" | "unlisted" | "private">("public");
-  const [madeForKids, setMadeForKids] = useState(false);
+  const [madeForKids, setMadeForKids] = useState(episode.channel_type === "kids");
   const [scenes, setScenes] = useState<SceneDTO[]>(episode.scenes);
   const [saving, setSaving] = useState(false);
 
@@ -36,6 +36,7 @@ export function StoryboardEditor({ episode, voices, onSave, onRender, onPublish,
     setChannelTag(episode.channel_tag);
     setVoice(episode.voice);
     setTempo(episode.tempo);
+    setMadeForKids(episode.channel_type === "kids");
     setScenes(episode.scenes);
   }, [episode]);
 
@@ -63,7 +64,10 @@ export function StoryboardEditor({ episode, voices, onSave, onRender, onPublish,
         label: `CẢNH ${prev.length + 1}`,
         headline: "",
         narration: "Lời thoại cảnh mới...",
-        image_path: episode.channel_type === "kids" ? `assets/${episode.slug}/scene_0${prev.length + 1}.png` : "",
+        image_path:
+          episode.channel_type === "kids"
+            ? `assets/${episode.slug}/scene_${String(prev.length + 1).padStart(2, "0")}.png`
+            : "",
         extra_json: {},
       },
     ]);

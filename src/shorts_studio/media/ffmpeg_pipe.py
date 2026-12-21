@@ -147,12 +147,18 @@ def encode_frames_to_mp4(
         for fi in range(total_frames):
             img = frame_generator(fi)
             proc.stdin.write(img.tobytes())
-        proc.stdin.close()
     except BrokenPipeError:
         pass
-
-    rc = proc.wait()
-    reader.join(timeout=5.0)
+    except Exception:
+        proc.kill()
+        raise
+    finally:
+        try:
+            proc.stdin.close()
+        except Exception:
+            pass
+        rc = proc.wait()
+        reader.join(timeout=5.0)
     if rc != 0:
         err_text = b"".join(stderr_chunks).decode("utf-8", errors="ignore")
         raise RuntimeError(f"FFmpeg encoding failed (rc={rc}):\n{err_text[-1500:]}")

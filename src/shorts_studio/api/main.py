@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from shorts_studio.api.routes import episodes, jobs, storage
 from shorts_studio.core.config import FRONTEND_DIST_DIR, OUTPUT_DIR, SAFE_MEDIA_RE
 from shorts_studio.core.database import init_db, session_scope
+from shorts_studio.services.job_worker import worker
 from shorts_studio.services.seed_data import seed_database
 
 
@@ -27,6 +28,7 @@ def create_app(db_url: Optional[str] = None, auto_seed: bool = True) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
         init_db(db_url)
+        worker.recover_orphaned_jobs()
         if auto_seed:
             with session_scope() as db:
                 seed_database(db)

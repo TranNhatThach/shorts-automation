@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from sqlalchemy import func, or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from shorts_studio.core.config import ASSETS_DIR, BASE_DIR, OUTPUT_DIR, SAFE_SLUG_RE
@@ -154,10 +155,14 @@ def create_episode(db: Session, payload: Dict[str, Any]) -> Episode:
         status=status,
     )
     db.add(ep)
-    db.flush()
-    for sc in validated_scenes:
-        db.add(Scene(episode_id=ep.id, **sc))
-    db.commit()
+    try:
+        db.flush()
+        for sc in validated_scenes:
+            db.add(Scene(episode_id=ep.id, **sc))
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise ConflictError(f"Episode slug '{slug}' already exists.") from exc
     return get_episode_by_slug(db, slug)
 
 
